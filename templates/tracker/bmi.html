@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}BMI calculator – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header bmi-page-header">
+    <div>
+        <p class="bmi-page-eyebrow">PERSONAL METRICS</p>
+        <h1>BMI calculator</h1>
+        <p class="muted">Every check is saved, so you can follow your progress over time.</p>
+    </div>
+    <a class="bmi-header-action" href="#bmi-measurements">Update measurements</a>
+</div>
+
+<div class="grid-2">
+    <section class="card" id="bmi-measurements">
+        <h2>Your measurements</h2>
+        <form method="post" novalidate class="form" data-bmi-form
+              data-bmi-bound="{{ form.is_bound|yesno:'true,false' }}">
+            {% csrf_token %}
+            <div class="form-group bmi-measurement-field">
+                <div class="bmi-measurement-heading">
+                    <span>Height</span>{{ form.height_unit }}
+                </div>
+                <div id="bmi-height-cm-control">
+                    <label for="{{ form.height_cm.id_for_label }}">{{ form.height_cm.label }}</label>
+                    {{ form.height_cm }}
+                    {% for error in form.height_cm.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+                <div class="bmi-imperial-inputs" id="bmi-height-imperial-control" hidden>
+                    <div class="bmi-imperial-field">
+                        <label for="{{ form.height_feet.id_for_label }}">Feet</label>
+                        {{ form.height_feet }}
+                        {% for error in form.height_feet.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="bmi-imperial-field">
+                        <label for="{{ form.height_inches.id_for_label }}">Inches</label>
+                        {{ form.height_inches }}
+                        {% for error in form.height_inches.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                </div>
+                {% for error in form.height_unit.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+            <div class="form-group bmi-measurement-field">
+                <div class="bmi-measurement-heading">
+                    <label id="bmi-weight-title" for="{{ form.weight_value.id_for_label }}">Weight</label>
+                    {{ form.weight_unit }}
+                </div>
+                {{ form.weight_value }}
+                {% for error in form.weight_value.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                {% for error in form.weight_unit.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+            <small class="hint">Height 50–250 cm (1 ft 7.7 in–8 ft 2.4 in); weight 20–300 kg (44.1–661.4 lb).</small>
+            <button type="submit" class="btn btn-primary btn-block">Calculate and save</button>
+        </form>
+    </section>
+
+    <aside class="card">
+        <h2>How BMI works</h2>
+        <p class="formula">BMI = weight (kg) ÷ height (m)²</p>
+        <section class="bmi-healthy-range" aria-labelledby="bmi-healthy-range-title">
+            <h3 id="bmi-healthy-range-title">Healthy weight range</h3>
+            {% if healthy_range and latest %}
+                <p>At your last saved height of {{ latest.height_cm|floatformat:1 }} cm, the BMI 18.5–24.9 range is about
+                    <strong>{{ healthy_range.0|floatformat:1 }}–{{ healthy_range.1|floatformat:1 }} kg</strong>.</p>
+            {% else %}
+                <p>Save a height with your first BMI check to see a height-based range here.</p>
+            {% endif %}
+        </section>
+        <table class="bmi-reference-table">
+            <caption>BMI categories</caption>
+            <thead>
+                <tr><th scope="col">Category</th><th scope="col">BMI range</th></tr>
+            </thead>
+            <tbody>
+                <tr class="bmi-reference-under"><th scope="row">Underweight</th><td>Below 18.5</td></tr>
+                <tr class="bmi-reference-normal"><th scope="row">Normal</th><td>18.5–24.9</td></tr>
+                <tr class="bmi-reference-over"><th scope="row">Overweight</th><td>25.0–29.9</td></tr>
+                <tr class="bmi-reference-obese"><th scope="row">Obese</th><td>30.0 and above</td></tr>
+            </tbody>
+        </table>
+        <p class="hint">BMI is a screening guide and does not measure muscle or body fat directly.</p>
+    </aside>
+</div>
+{% endblock %}

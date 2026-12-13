@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile – FitTrack{% endblock %}
+
+{% block content %}
+<header class="page-header profile-page-header">
+    <div>
+        <p class="section-kicker">YOUR ACCOUNT</p>
+        <h1>Profile</h1>
+        <p class="muted">{{ user.username }} · Member since {{ user.date_joined|date:"j F Y" }}</p>
+    </div>
+    <a class="profile-header-action" href="{% url 'dashboard' %}">Back to dashboard</a>
+</header>
+
+<form method="post" novalidate class="form profile-details-form">
+    {% csrf_token %}
+    <input type="hidden" name="form_type" value="details">
+    <div class="grid-2">
+        <section class="card profile-section-card">
+            <div class="profile-section-heading">
+                <span class="profile-section-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-user"></use></svg></span>
+                <div><h2>Account</h2><p>Personal details and sign-in identity.</p></div>
+            </div>
+            <div class="form-group">
+                <label for="profile-username">Username</label>
+                <input id="profile-username" type="text" value="{{ user.username }}" readonly>
+            </div>
+            {% for field in user_form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+            {% endfor %}
+        </section>
+
+        <section class="card profile-section-card">
+            <div class="profile-section-heading">
+                <span class="profile-section-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-activity"></use></svg></span>
+                <div><h2>Fitness details</h2><p>Information used to tailor your plan.</p></div>
+            </div>
+            {% for field in profile_form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="form-group">
+                <label>Fitness goal</label>
+                <p class="static-value">
+                    {{ profile.get_fitness_goal_display|default:"Not chosen yet" }}
+                    <a href="{% url 'goal' %}" class="btn btn-outline btn-sm">Change</a>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <div class="profile-save-row"><button type="submit" class="btn btn-primary">Save profile</button></div>
+</form>
+
+<section class="card profile-preferences" aria-labelledby="profile-preferences-title">
+    <div class="profile-section-heading">
+        <span class="profile-section-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-settings"></use></svg></span>
+        <div><h2 id="profile-preferences-title">Preferences</h2><p>Choose how FitTrack presents your measurements.</p></div>
+    </div>
+    <div class="profile-preference-grid">
+        <div class="form-group">
+            <strong>Theme</strong>
+            <p class="static-value">Light</p>
+        </div>
+        <div class="form-group">
+            <label for="units-preference">Default measurement units</label>
+            <select id="units-preference" data-units-preference>
+                <option value="metric">Metric (cm, kg)</option>
+                <option value="imperial">Imperial (ft/in, lb)</option>
+            </select>
+        </div>
+    </div>
+    <p class="hint">The site uses its light theme. Unit choice sets the default on measurement forms.</p>
+</section>
+
+<section class="card profile-password" id="change-password" aria-labelledby="change-password-title">
+    <div class="profile-section-heading">
+        <span class="profile-section-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-settings"></use></svg></span>
+        <div><h2 id="change-password-title">Change password</h2><p>Update your account password securely.</p></div>
+    </div>
+    <form method="post" action="{% url 'profile' %}#change-password" class="form">
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="password">
+        {% for field in password_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small class="hint">{{ field.help_text|safe }}</small>{% endif %}
+                {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Update password</button>
+    </form>
+</section>
+{% endblock %}

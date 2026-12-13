@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Feedback detail – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">COMMUNITY VOICE</p>
+        <h1>{{ feedback_item.subject|default:"Feedback" }}</h1>
+        <p class="muted">Submitted {{ feedback_item.created_at|date:"j F Y, H:i" }}</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'admin_feedback' %}">Back to feedback</a>
+</div>
+
+<section class="card admin-feedback-detail">
+    <div class="admin-feedback-meta">
+        <span>From <strong>{{ feedback_item.user.username }}</strong> · {{ feedback_item.user.email|default:"No email provided" }}</span>
+        <span class="admin-rating">{{ feedback_item.rating }} / 5 stars</span>
+        <span class="admin-status {% if feedback_item.is_reviewed %}status-active{% else %}status-pending{% endif %}">{% if feedback_item.is_reviewed %}Reviewed / resolved{% else %}Needs review{% endif %}</span>
+    </div>
+    <div class="admin-feedback-message">{{ feedback_item.message|default:"No message provided."|linebreaksbr }}</div>
+    <div class="button-row">
+        <form method="post" action="{% url 'admin_feedback_review' feedback_item.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">{% if feedback_item.is_reviewed %}Reopen feedback{% else %}Mark reviewed / resolved{% endif %}</button>
+        </form>
+        <form method="post" action="{% url 'admin_feedback_delete' feedback_item.pk %}" data-confirm="Delete this feedback submission permanently?">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Delete feedback</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

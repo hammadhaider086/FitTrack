@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if plan %}Edit{% else %}Create{% endif %} plan – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">PLAN MANAGEMENT</p>
+        <h1>{% if plan %}Edit plan{% else %}Create a plan{% endif %}</h1>
+        <p class="muted">Diet and workout content are stored together and matched by goal and latest BMI category.</p>
+    </div>
+    <a class="btn btn-outline" href="{% if kind == 'workout' %}{% url 'admin_workout_plans' %}{% else %}{% url 'admin_diet_plans' %}{% endif %}">Back to plans</a>
+</div>
+
+<section class="card admin-form-card">
+    <form method="post" class="form">
+        {% csrf_token %}
+        <input type="hidden" name="kind" value="{{ kind }}">
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small class="hint">{{ field.help_text }}</small>{% endif %}
+                {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+        {% endfor %}
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        {% endif %}
+        <div class="button-row">
+            <button type="submit" class="btn btn-primary">Save plan</button>
+            <a class="btn btn-outline" href="{% if kind == 'workout' %}{% url 'admin_workout_plans' %}{% else %}{% url 'admin_diet_plans' %}{% endif %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

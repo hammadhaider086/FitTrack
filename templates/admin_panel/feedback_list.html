@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Feedback management – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">COMMUNITY VOICE</p>
+        <h1>Feedback</h1>
+        <p class="muted">Review submissions and mark them resolved when addressed.</p>
+    </div>
+</div>
+
+<section class="card admin-panel-card">
+    <form method="get" class="admin-filter-form">
+        <label class="sr-only" for="feedback-search">Search feedback</label>
+        <input id="feedback-search" type="search" name="q" value="{{ query }}" placeholder="Search message or user">
+        <label class="sr-only" for="feedback-status">Review status</label>
+        <select id="feedback-status" name="status">
+            <option value="">All feedback</option>
+            <option value="pending" {% if status == 'pending' %}selected{% endif %}>Needs review</option>
+            <option value="reviewed" {% if status == 'reviewed' %}selected{% endif %}>Reviewed / resolved</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Filter</button>
+        {% if query or status %}<a class="btn btn-outline" href="{% url 'admin_feedback' %}">Clear</a>{% endif %}
+    </form>
+
+    <div class="table-card admin-table-wrap">
+        <table class="table admin-table">
+            <thead><tr><th>Feedback</th><th>Submitted by</th><th>Rating</th><th>Date</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                {% for item in feedback_items %}
+                    <tr>
+                        <td><a class="admin-user-link" href="{% url 'admin_feedback_detail' item.pk %}"><strong>{{ item.subject|default:"Feedback" }}</strong><small>{{ item.message|default:"No message provided."|truncatechars:80 }}</small></a></td>
+                        <td>{{ item.user.username }}</td>
+                        <td><span class="admin-rating">{{ item.rating }} / 5</span></td>
+                        <td>{{ item.created_at|date:"j M Y" }}</td>
+                        <td><span class="admin-status {% if item.is_reviewed %}status-active{% else %}status-pending{% endif %}">{% if item.is_reviewed %}Reviewed{% else %}Needs review{% endif %}</span></td>
+                        <td><a class="btn btn-outline btn-sm" href="{% url 'admin_feedback_detail' item.pk %}">Read</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="admin-empty-cell" colspan="6">No feedback matches these filters.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'admin_panel/pagination.html' %}
+</section>
+{% endblock %}

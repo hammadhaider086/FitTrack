@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/fittrack-favicon.svg' %}">
+    <script>
+        (function () {
+            const root = document.documentElement;
+            root.dataset.theme = 'light';
+            root.dataset.themePreference = 'light';
+            localStorage.setItem('fittrack-theme', 'light');
+        }());
+    </script>
+    <title>{% block title %}FitTrack{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=fittrack-bmi-recovery-profile-1">
+    {% if request.resolver_match.url_name|slice:'0:6' == 'admin_' %}
+        <link rel="stylesheet" href="{% static 'css/admin.css' %}?v=20261213-admin">
+    {% endif %}
+</head>
+<body data-page="{% if request.resolver_match.url_name|slice:'0:6' == 'admin_' %}admin{% elif request.resolver_match.url_name == 'dashboard' %}dashboard{% elif request.resolver_match.url_name == 'bmi' or request.resolver_match.url_name == 'bmi_result' %}bmi{% elif request.resolver_match.url_name == 'goal' %}goal{% elif request.resolver_match.url_name == 'workout' %}workout{% elif request.resolver_match.url_name == 'plan' or request.resolver_match.url_name == 'diet' %}diet{% elif request.resolver_match.url_name == 'recovery' %}recovery{% elif request.resolver_match.url_name == 'progress' %}progress{% elif request.resolver_match.url_name == 'profile' %}profile{% endif %}" class="{% if request.resolver_match.url_name|slice:'0:6' == 'admin_' %}admin-panel-page{% elif request.resolver_match.url_name == 'home' %}home-page{% elif request.resolver_match.url_name == 'dashboard' %}dashboard-page screen-page{% elif request.resolver_match.url_name == 'goal' %}goal-page{% elif request.resolver_match.url_name == 'bmi' or request.resolver_match.url_name == 'bmi_result' %}bmi-page screen-page{% elif request.resolver_match.url_name == 'plan' or request.resolver_match.url_name == 'diet' or request.resolver_match.url_name == 'workout' %}plan-page screen-page{% elif request.resolver_match.url_name == 'progress' %}progress-page{% elif request.resolver_match.url_name == 'profile' %}profile-page{% elif request.resolver_match.url_name == 'register' %}register-page-body{% elif request.resolver_match.url_name == 'login' %}login-page-body{% endif %}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></symbol>
+        <symbol id="icon-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+        <symbol id="icon-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/></symbol>
+        <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4c-9 0-15 4-15 11a5 5 0 0 0 5 5c7 0 11-6 10-16Z"/><path d="M4 21c3-5 7-8 12-11"/></symbol>
+        <symbol id="icon-utensils" viewBox="0 0 24 24"><path d="M5 3v7M9 3v7M13 3v7M5 10h8M9 10v11M18 3v18M18 3c-2 2-3 5-3 8h3"/></symbol>
+        <symbol id="icon-dumbbell" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M4 9l5-5M15 20l5-5M2 7l5-5M17 22l5-5M3 11l8-8M13 21l8-8"/></symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></symbol>
+        <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l1 2.5 2.5 1-2.5 1L19 23l-1-2.5-2.5-1 2.5-1L19 16ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"/></symbol>
+        <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+        <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1a2 2 0 1 1-2.8 2.8l-.1-.1a2 2 0 0 0-3.4 1.4v.3a2 2 0 1 1-4 0v-.2A2 2 0 0 0 5.8 17l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a2 2 0 0 0-1.4-3.4h-.3a2 2 0 1 1 0-4h.2A2 2 0 0 0 3 4.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a2 2 0 0 0 3.4-1.4v-.3a2 2 0 1 1 4 0v.2A2 2 0 0 0 16.6 1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a2 2 0 0 0 1.4 3.4h.3a2 2 0 1 1 0 4h-.2a2 2 0 0 0-1.5 3.8Z"/></symbol>
+        <symbol id="icon-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+        <symbol id="icon-sun-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4M17 5h4"/></symbol>
+    </svg>
+
+    {% if user.is_authenticated %}
+        {% with page=request.resolver_match.url_name %}
+        <header class="navbar authenticated-navbar">
+            <div class="container navbar-inner">
+                <a href="{% url 'home' %}" class="brand" aria-label="FitTrack home">
+                    {% include 'includes/logo.html' with size=40 %}
+                </a>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="nav-menu" id="nav-menu" aria-label="Primary navigation">
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin_dashboard' %}" class="nav-link {% if page == 'admin_dashboard' %}active{% endif %}">Dashboard</a>
+                        <a href="{% url 'admin_users' %}" class="nav-link {% if page == 'admin_users' or page == 'admin_user_detail' %}active{% endif %}">Members</a>
+                        <a href="{% url 'admin_diet_plans' %}" class="nav-link {% if page == 'admin_diet_plans' or page == 'admin_plan_add' or page == 'admin_plan_edit' %}active{% endif %}">Plans</a>
+                        <a href="{% url 'admin_bmi_analytics' %}" class="nav-link {% if page == 'admin_bmi_analytics' %}active{% endif %}">BMI Analytics</a>
+                        <a href="{% url 'admin_feedback' %}" class="nav-link {% if page == 'admin_feedback' or page == 'admin_feedback_detail' %}active{% endif %}">Feedback</a>
+                        <a href="{% url 'admin_reports' %}" class="nav-link {% if page == 'admin_reports' %}active{% endif %}">Reports</a>
+                        <a href="{% url 'admin_profile' %}" class="nav-link {% if page == 'admin_profile' or page == 'admin_password_change' %}active{% endif %}">Settings</a>
+                    {% else %}
+                        <a href="{% url 'dashboard' %}" class="nav-link {% if page == 'dashboard' %}active{% endif %}">Dashboard</a>
+                        <a href="{% url 'bmi' %}" class="nav-link {% if page == 'bmi' or page == 'bmi_result' %}active{% endif %}">BMI</a>
+                        <a href="{% url 'goal' %}" class="nav-link {% if page == 'goal' %}active{% endif %}">Goal</a>
+                        <details class="nav-dropdown nav-plan-dropdown">
+                            <summary class="nav-link {% if page == 'plan' or page == 'diet' or page == 'workout' %}active{% endif %}">My Plan</summary>
+                            <div class="nav-dropdown-menu">
+                                <a href="{% url 'plan' %}" class="nav-link {% if page == 'plan' %}active{% endif %}">Overview</a>
+                                <a href="{% url 'diet' %}" class="nav-link {% if page == 'diet' %}active{% endif %}">Diet plan</a>
+                                <a href="{% url 'workout' %}" class="nav-link {% if page == 'workout' %}active{% endif %}">Workout plan</a>
+                            </div>
+                        </details>
+                        <a href="{% url 'recovery' %}" class="nav-link {% if page == 'recovery' %}active{% endif %}">Recovery</a>
+                        <a href="{% url 'progress' %}" class="nav-link {% if page == 'progress' %}active{% endif %}">Progress</a>
+                        <details class="nav-dropdown nav-account-dropdown">
+                            <summary class="nav-link nav-account-trigger {% if page == 'profile' %}active{% endif %}">
+                                <svg class="nav-icon" aria-hidden="true"><use href="#icon-user"></use></svg>
+                                <span title="{{ request.user.username }}">{{ request.user.username }}</span>
+                            </summary>
+                            <div class="nav-dropdown-menu">
+                                <a href="{% url 'profile' %}" class="nav-link {% if page == 'profile' %}active{% endif %}">Profile</a>
+                                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                                    {% csrf_token %}
+                                    <button type="submit" class="nav-link">Log out</button>
+                                </form>
+                            </div>
+                        </details>
+                    {% endif %}
+                    {% if user.is_staff %}
+                        <form method="post" action="{% url 'logout' %}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline btn-sm">Log out</button>
+                        </form>
+                    {% endif %}
+                </nav>
+            </div>
+        </header>
+        {% endwith %}
+    {% else %}
+        <header class="navbar">
+            <div class="container navbar-inner">
+                <a href="{% url 'home' %}" class="brand" aria-label="FitTrack home">
+                    {% include 'includes/logo.html' with size=40 %}
+                </a>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                {% with page=request.resolver_match.url_name %}
+                <nav class="nav-menu" id="nav-menu" aria-label="Public navigation">
+                    <a href="{% url 'home' %}" class="nav-link {% if page == 'home' %}active{% endif %}">Home</a>
+                    <a href="{% url 'login' %}" class="nav-link">Log in</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Create account</a>
+                </nav>
+                {% endwith %}
+            </div>
+        </header>
+    {% endif %}
+
+    <main id="main-content" class="main-content{% if messages %} has-messages{% endif %}">
+        {% if messages %}
+            <div class="container messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        <span>{{ message }}</span>
+                        <button type="button" class="alert-close" aria-label="Dismiss message">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block fullwidth %}
+            <div class="container page">{% block content %}{% endblock %}</div>
+        {% endblock %}
+    </main>
+
+    {% if not user.is_authenticated %}
+        <footer class="footer">
+            <div class="container footer-inner">
+                <div>
+                    <a href="{% url 'home' %}" class="brand" aria-label="FitTrack home">
+                        {% include 'includes/logo.html' with size=56 %}
+                    </a>
+                    <p class="footer-small">Personalized wellness for everyday life.</p>
+                </div>
+                <p class="footer-small footer-right">Built for thoughtful progress.<br><strong>Alina, Rubab &amp; Hayder</strong></p>
+            </div>
+        </footer>
+    {% endif %}
+
+    <script src="{% static 'js/main.js' %}?v=fittrack-unit-switch-4"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

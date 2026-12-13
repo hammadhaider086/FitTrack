@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Feedback – FitTrack{% endblock %}
+
+{% block content %}
+<div class="narrow">
+    <div class="page-header">
+        <div>
+            <h1>Send feedback</h1>
+            <p class="muted">Tell us what works and what doesn't. The FitTrack team reads every message.</p>
+        </div>
+    </div>
+
+    <section class="card">
+        <form method="post" novalidate class="form">
+            {% csrf_token %}
+
+            <!-- Star rating: 5 radio buttons drawn as stars (styles in style.css) -->
+            <div class="form-group">
+                <label>Your rating</label>
+                <div class="stars">
+                    {# The stars are listed 5 to 1 and flipped with CSS, so hovering fills all lower stars #}
+                    {% for value in "54321" %}
+                        <input type="radio" id="star{{ value }}" name="rating" value="{{ value }}"
+                               {% if form.rating.value|stringformat:"s" == value %}checked{% endif %}>
+                        <label for="star{{ value }}" title="{{ value }} out of 5">★</label>
+                    {% endfor %}
+                </div>
+                {% for error in form.rating.errors %}<small class="field-error">Please choose a rating.</small>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.message.id_for_label }}">Message</label>
+                {{ form.message }}
+                {% for error in form.message.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                <small class="hint">Optional</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Send feedback</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

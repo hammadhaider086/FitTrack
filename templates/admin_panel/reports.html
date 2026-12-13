@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">PLATFORM ANALYTICS</p>
+        <h1>Reports &amp; insights</h1>
+        <p class="muted">Trends and distributions calculated from registered accounts and saved platform records.</p>
+    </div>
+</div>
+
+<div class="grid-2 admin-analytics-grid">
+    <section class="card admin-panel-card">
+        <h2>User registrations</h2>
+        <p class="muted">Monthly sign-ups over the last six months.</p>
+        <div class="admin-bar-chart">
+            {% for row in registrations %}
+                <div class="admin-bar-column">
+                    <strong>{{ row.value }}</strong>
+                    <div class="admin-bar-track"><span style="height: {% if row.percent %}{{ row.percent }}{% else %}2{% endif %}%"></span></div>
+                    <small>{{ row.label }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card admin-panel-card">
+        <h2>Account activity</h2>
+        <p class="muted">Based on Django account status and last successful login.</p>
+        <div class="admin-activity-stats">
+            <div><strong>{{ recently_active_users }}</strong><span>Logged in within 30 days</span></div>
+            <div><strong>{{ never_logged_in_users }}</strong><span>Never logged in</span></div>
+        </div>
+    </section>
+
+    <section class="card admin-panel-card">
+        <h2>Fitness goal distribution</h2>
+        {% for row in goal_rows %}
+            <div class="admin-distribution-row">
+                <div class="admin-distribution-label"><span>{{ row.label }}</span><strong>{{ row.value }}</strong></div>
+                <div class="admin-progress-track"><span class="admin-progress-fill {{ row.color }}" style="width: {{ row.percent }}%"></span></div>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="card admin-panel-card">
+        <h2>Overall BMI distribution</h2>
+        <p class="muted">Latest category per member with a recorded BMI.</p>
+        {% for row in bmi_rows %}
+            <div class="admin-distribution-row">
+                <div class="admin-distribution-label"><span>{{ row.label }}</span><strong>{{ row.value }}</strong></div>
+                <div class="admin-progress-track"><span class="admin-progress-fill {{ row.color }}" style="width: {{ row.percent }}%"></span></div>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="card admin-panel-card">
+        <h2>Workout difficulty</h2>
+        {% for row in difficulty_rows %}
+            <div class="admin-distribution-row">
+                <div class="admin-distribution-label"><span>{{ row.label }}</span><strong>{{ row.value }}</strong></div>
+                <div class="admin-progress-track"><span class="admin-progress-fill {{ row.color }}" style="width: {{ row.percent }}%"></span></div>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="card admin-panel-card">
+        <h2>Plans by fitness goal</h2>
+        <div class="admin-activity-stats">
+            {% for row in plans_by_goal %}
+                <div><strong>{{ row.total }}</strong><span>{{ row.goal_label }}</span></div>
+            {% empty %}
+                <p class="admin-empty">No plans have been created.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

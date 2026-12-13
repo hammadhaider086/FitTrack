@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin profile – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">ACCOUNT SETTINGS</p>
+        <h1>Admin profile</h1>
+        <p class="muted">Manage your administrator account details and password.</p>
+    </div>
+</div>
+
+<div class="grid-2 admin-detail-grid">
+    <section class="card admin-panel-card">
+        <h2>Account details</h2>
+        <p class="muted">Username: <strong>{{ user.username }}</strong> · Staff administrator</p>
+        <form method="post" class="form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Save profile</button>
+        </form>
+    </section>
+
+    <section class="card admin-panel-card admin-settings-card">
+        <p class="admin-eyebrow">SECURITY</p>
+        <h2>Password &amp; sign-in</h2>
+        <p class="muted">Change your password using Django's secure password validation. Your session remains valid after updating it.</p>
+        <a class="btn btn-outline" href="{% url 'admin_password_change' %}">Change password</a>
+        <div class="admin-account-meta">
+            <span>Account created</span><strong>{{ user.date_joined|date:"j F Y" }}</strong>
+            <span>Last sign-in</span><strong>{% if user.last_login %}{{ user.last_login|date:"j F Y, H:i" }}{% else %}Not recorded{% endif %}</strong>
+        </div>
+    </section>
+</div>
+{% endblock %}

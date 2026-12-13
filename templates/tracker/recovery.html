@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Recovery – FitTrack{% endblock %}
+
+{% block content %}
+<header class="recovery-page-header">
+    <div class="recovery-page-copy">
+        <p class="recovery-page-eyebrow">REST IS PART OF PROGRESS</p>
+        <h1>Make room for recovery.</h1>
+        <p>Balance gentle movement, hydration, mobility and sleep. Small recovery habits support a steady routine.</p>
+        <a class="recovery-page-action" href="{% url 'workout' %}">View this week's plan</a>
+    </div>
+    <figure class="recovery-page-visual">
+        <img src="{% static 'img/recovery-calm.svg' %}"
+             alt="A quiet teal lakeside landscape beneath a soft morning sun"
+             loading="lazy">
+        <figcaption>A quiet moment to pause and reset.</figcaption>
+    </figure>
+</header>
+
+<div class="grid-3 recovery-stat-grid">
+    <section class="card stat-card recovery-stat">
+        <h2 class="stat-title">Current week</h2>
+        <p class="stat-value">{{ completed_this_week }}</p>
+        <p class="stat-note">completed exercise check-offs</p>
+    </section>
+    <section class="card stat-card recovery-stat">
+        <h2 class="stat-title">Workout rhythm</h2>
+        <p class="stat-value">{{ profile.workout_days_per_week|default:"Not set" }}</p>
+        <p class="stat-note">planned workout days per week</p>
+    </section>
+    <section class="card stat-card recovery-stat">
+        <h2 class="stat-title">Today</h2>
+        <p class="stat-value">{{ today|date:"j M" }}</p>
+        <p class="stat-note">take recovery at your own pace</p>
+    </section>
+</div>
+
+<section class="wellness-grid recovery-wellness-grid" aria-label="Recovery practices">
+    <article class="card wellness-card">
+        <span class="wellness-card-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-activity"></use></svg></span>
+        <p class="section-kicker">5–10 minutes</p>
+        <h2>Light mobility</h2>
+        <p>Move gently through your shoulders, hips and ankles. Stop if movement becomes uncomfortable.</p>
+    </article>
+    <article class="card wellness-card">
+        <span class="wellness-card-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-sparkles"></use></svg></span>
+        <p class="section-kicker">Throughout the day</p>
+        <h2>Hydration</h2>
+        <p>Keep water within reach and follow thirst and routine. Needs vary with climate and activity.</p>
+    </article>
+    <article class="card wellness-card">
+        <span class="wellness-card-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-sun-moon"></use></svg></span>
+        <p class="section-kicker">Evening routine</p>
+        <h2>Restful sleep</h2>
+        <p>Choose a consistent wind-down time and reduce demanding activity before bed.</p>
+    </article>
+    <article class="card wellness-card">
+        <span class="wellness-card-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-leaf"></use></svg></span>
+        <p class="section-kicker">Easy movement</p>
+        <h2>Breathing and walking</h2>
+        <p>A calm walk or a few slow breaths can mark a restorative break without a hard workout.</p>
+    </article>
+    <article class="card wellness-card">
+        <span class="wellness-card-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-heart"></use></svg></span>
+        <p class="section-kicker">Rest day</p>
+        <h2>Listen to your needs</h2>
+        <p>Recovery helps you return with steadier energy. Rest at a pace that feels supportive.</p>
+    </article>
+    {% if plan %}
+    <article class="card wellness-card">
+        <span class="wellness-card-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-clipboard"></use></svg></span>
+        <p class="section-kicker">Your plan</p>
+        <h2>{{ plan.title }}</h2>
+        <p>{{ profile.get_workout_difficulty_display }} workout level · {{ profile.get_activity_level_display|default:"activity level not set" }}</p>
+    </article>
+    {% endif %}
+</section>
+{% endblock %}

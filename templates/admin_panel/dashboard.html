@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin dashboard – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">FITTRACK PLATFORM</p>
+        <h1>Admin dashboard</h1>
+        <p class="muted">A live overview of members, plans and platform feedback.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'admin_users' %}">Manage users</a>
+</div>
+
+<div class="grid-3 admin-stat-grid">
+    <section class="card admin-stat-card">
+        <span class="admin-stat-mark"></span>
+        <h2 class="stat-title">Registered users</h2>
+        <p class="stat-value">{{ total_users }}</p>
+        <a class="card-link" href="{% url 'admin_users' %}">View all users</a>
+    </section>
+    <section class="card admin-stat-card">
+        <span class="admin-stat-mark"></span>
+        <h2 class="stat-title">Active users</h2>
+        <p class="stat-value">{{ active_users }}</p>
+        <p class="stat-note">Accounts currently enabled</p>
+    </section>
+    <section class="card admin-stat-card">
+        <span class="admin-stat-mark admin-stat-muted"></span>
+        <h2 class="stat-title">Inactive users</h2>
+        <p class="stat-value">{{ inactive_users }}</p>
+        <p class="stat-note">Accounts currently disabled</p>
+    </section>
+    <section class="card admin-stat-card">
+        <span class="admin-stat-mark admin-stat-gold"></span>
+        <h2 class="stat-title">Diet plans</h2>
+        <p class="stat-value">{{ diet_plan_count }}</p>
+        <a class="card-link" href="{% url 'admin_diet_plans' %}">Manage diet plans</a>
+    </section>
+    <section class="card admin-stat-card">
+        <span class="admin-stat-mark"></span>
+        <h2 class="stat-title">Workout plans</h2>
+        <p class="stat-value">{{ workout_plan_count }}</p>
+        <a class="card-link" href="{% url 'admin_workout_plans' %}">Manage workouts</a>
+    </section>
+    <section class="card admin-stat-card">
+        <span class="admin-stat-mark admin-stat-gold"></span>
+        <h2 class="stat-title">Feedback submissions</h2>
+        <p class="stat-value">{{ feedback_count }}</p>
+        <a class="card-link" href="{% url 'admin_feedback' %}">{{ pending_feedback_count }} awaiting review</a>
+    </section>
+</div>
+
+<div class="grid-2 admin-dashboard-panels">
+    <section class="card admin-panel-card">
+        <div class="admin-section-heading">
+            <div>
+                <h2>Latest BMI distribution</h2>
+                <p class="muted">One latest BMI record per member; no personal measurements shown.</p>
+            </div>
+            <a class="card-link" href="{% url 'admin_bmi_analytics' %}">Full analytics</a>
+        </div>
+        {% for row in bmi_rows %}
+            <div class="admin-distribution-row">
+                <div class="admin-distribution-label"><span>{{ row.label }}</span><strong>{{ row.value }}</strong></div>
+                <div class="admin-progress-track"><span class="admin-progress-fill {{ row.color }}" style="width: {{ row.percent }}%"></span></div>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="card admin-panel-card">
+        <div class="admin-section-heading">
+            <div>
+                <h2>Recently registered</h2>
+                <p class="muted">Newest FitTrack accounts.</p>
+            </div>
+            <a class="card-link" href="{% url 'admin_users' %}">All users</a>
+        </div>
+        {% if recent_users %}
+            <div class="admin-recent-users">
+                {% for member in recent_users %}
+                    <a class="admin-recent-user" href="{% url 'admin_user_detail' member.pk %}">
+                        <span class="admin-avatar">{{ member.username|first|upper }}</span>
+                        <span><strong>{{ member.get_full_name|default:member.username }}</strong><small>{{ member.email|default:"No email" }}</small></span>
+                        <time>{{ member.date_joined|date:"j M Y" }}</time>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="admin-empty">No accounts have registered yet.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

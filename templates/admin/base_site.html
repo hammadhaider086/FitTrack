@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | FitTrack Admin{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}?v=20261213-admin">
+{% endblock %}
+
+{% block bodyclass %}fittrack-django-admin{% endblock %}
+
+{% block branding %}
+    <h1 id="site-name">
+        <a href="{% url 'admin:index' %}">FitTrack <span>Administration</span></a>
+    </h1>
+{% endblock %}
+
+{% block nav-global %}
+    <a class="fittrack-admin-platform-link" href="{% url 'admin_dashboard' %}">Platform dashboard</a>
+{% endblock %}

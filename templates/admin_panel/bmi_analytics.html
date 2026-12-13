@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}BMI analytics – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">PLATFORM ANALYTICS</p>
+        <h1>BMI analytics</h1>
+        <p class="muted">Aggregated categories from each member's latest BMI record. No individual measurements are shown.</p>
+    </div>
+</div>
+
+<div class="grid-2 admin-analytics-grid">
+    <section class="card admin-panel-card">
+        <h2>Latest BMI category distribution</h2>
+        <p class="admin-total-number">{{ users_with_bmi }} <span>members with a BMI record</span></p>
+        {% for row in bmi_rows %}
+            <div class="admin-distribution-row">
+                <div class="admin-distribution-label"><span>{{ row.label }}</span><strong>{{ row.value }} <small>({{ row.percent }}%)</small></strong></div>
+                <div class="admin-progress-track"><span class="admin-progress-fill {{ row.color }}" style="width: {{ row.percent }}%"></span></div>
+            </div>
+        {% endfor %}
+    </section>
+    <section class="card admin-panel-card admin-insight-card">
+        <p class="admin-eyebrow">COVERAGE</p>
+        <h2>Platform participation</h2>
+        <p class="admin-total-number">{{ users_without_bmi }} <span>registered members have not recorded a BMI</span></p>
+        <p class="muted">Each member is counted once, using their most recent recorded category. BMI is a screening measure, not a medical diagnosis.</p>
+        <a class="btn btn-outline" href="{% url 'admin_reports' %}">View all reports</a>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ managed_user.username }} – user management{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">USER MANAGEMENT</p>
+        <h1>{{ managed_user.get_full_name|default:managed_user.username }}</h1>
+        <p class="muted">Account details and registration activity.</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'admin_users' %}">Back to users</a>
+</div>
+
+<div class="grid-2 admin-detail-grid">
+    <section class="card admin-panel-card">
+        <h2>Account information</h2>
+        <dl class="admin-detail-list">
+            <div><dt>Username</dt><dd>{{ managed_user.username }}</dd></div>
+            <div><dt>Email</dt><dd>{{ managed_user.email|default:"Not provided" }}</dd></div>
+            <div><dt>First name</dt><dd>{{ managed_user.first_name|default:"—" }}</dd></div>
+            <div><dt>Last name</dt><dd>{{ managed_user.last_name|default:"—" }}</dd></div>
+            <div><dt>Joined</dt><dd>{{ managed_user.date_joined|date:"j F Y, H:i" }}</dd></div>
+            <div><dt>Last login</dt><dd>{% if managed_user.last_login %}{{ managed_user.last_login|date:"j F Y, H:i" }}{% else %}Never{% endif %}</dd></div>
+            <div><dt>Status</dt><dd><span class="admin-status {% if managed_user.is_active %}status-active{% else %}status-inactive{% endif %}">{% if managed_user.is_active %}Active{% else %}Inactive{% endif %}</span></dd></div>
+        </dl>
+    </section>
+
+    <section class="card admin-panel-card">
+        <h2>Profile and activity</h2>
+        <dl class="admin-detail-list">
+            <div><dt>Age</dt><dd>{% if profile and profile.age %}{{ profile.age }}{% else %}—{% endif %}</dd></div>
+            <div><dt>Gender</dt><dd>{% if profile and profile.gender %}{{ profile.get_gender_display }}{% else %}—{% endif %}</dd></div>
+            <div><dt>Phone</dt><dd>{% if profile and profile.phone %}{{ profile.phone }}{% else %}—{% endif %}</dd></div>
+            <div><dt>Fitness goal</dt><dd>{% if profile and profile.fitness_goal %}{{ profile.get_fitness_goal_display }}{% else %}Not chosen{% endif %}</dd></div>
+            <div><dt>Feedback submissions</dt><dd>{{ feedback_count }}</dd></div>
+            <div><dt>Completed workouts</dt><dd>{{ workout_count }}</dd></div>
+        </dl>
+    </section>
+</div>
+
+<section class="card admin-panel-card admin-actions-card">
+    <h2>Account actions</h2>
+    <div class="button-row">
+        <form method="post" action="{% url 'admin_user_status' managed_user.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline">{% if managed_user.is_active %}Deactivate account{% else %}Activate account{% endif %}</button>
+        </form>
+        {% if not managed_user.is_superuser %}
+            <form method="post" action="{% url 'admin_user_delete' managed_user.pk %}" data-confirm="Delete this account and its related records permanently?">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete account</button>
+            </form>
+        {% endif %}
+    </div>
+    {% if managed_user.pk == user.pk %}
+        <p class="hint">You cannot deactivate or delete your own signed-in account.</p>
+    {% endif %}
+</section>
+{% endblock %}

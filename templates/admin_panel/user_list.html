@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage users – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">PLATFORM MANAGEMENT</p>
+        <h1>Manage users</h1>
+        <p class="muted">{{ total_matches }} account{{ total_matches|pluralize }} match your filters.</p>
+    </div>
+</div>
+
+<section class="card admin-panel-card">
+    <form method="get" class="admin-filter-form">
+        <label class="sr-only" for="user-search">Search users</label>
+        <input id="user-search" type="search" name="q" value="{{ query }}" placeholder="Search name, email or username">
+        <label class="sr-only" for="user-status">Account status</label>
+        <select id="user-status" name="status">
+            <option value="">All account statuses</option>
+            <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Search</button>
+        {% if query or status %}<a class="btn btn-outline" href="{% url 'admin_users' %}">Clear</a>{% endif %}
+    </form>
+
+    <div class="table-card admin-table-wrap">
+        <table class="table admin-table">
+            <thead>
+                <tr><th>User</th><th>Email</th><th>Registered</th><th>Last login</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for member in users %}
+                    <tr>
+                        <td><a class="admin-user-link" href="{% url 'admin_user_detail' member.pk %}"><strong>{{ member.get_full_name|default:member.username }}</strong><small>@{{ member.username }}</small></a></td>
+                        <td>{{ member.email|default:"—" }}</td>
+                        <td>{{ member.date_joined|date:"j M Y" }}</td>
+                        <td>{% if member.last_login %}{{ member.last_login|date:"j M Y" }}{% else %}Never{% endif %}</td>
+                        <td><span class="admin-status {% if member.is_active %}status-active{% else %}status-inactive{% endif %}">{% if member.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+                        <td><a class="btn btn-outline btn-sm" href="{% url 'admin_user_detail' member.pk %}">View</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="admin-empty-cell" colspan="6">No users match these filters.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'admin_panel/pagination.html' %}
+</section>
+{% endblock %}

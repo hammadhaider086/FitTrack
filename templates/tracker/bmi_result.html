@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Your BMI result – FitTrack{% endblock %}
+
+{% block content %}
+<section class="card result-card">
+    <p class="muted">Your BMI on {{ record.date|date:"j F Y" }}</p>
+    <p class="result-number">{{ record.bmi|floatformat:1 }}</p>
+    <span class="badge badge-lg {{ record.badge_class }}">{{ record.category }}</span>
+
+    <!-- The same colour scale as the home page. The view works out the marker position. -->
+    <div class="result-scale">
+        <div class="bmi-scale">
+            <span class="seg seg-under"></span>
+            <span class="seg seg-normal"></span>
+            <span class="seg seg-over"></span>
+            <span class="seg seg-obese"></span>
+            <span class="bmi-marker" style="left: {{ position }}%"></span>
+        </div>
+        <div class="scale-labels scale-labels-dark">
+            <span>18.5</span><span>25</span><span>30</span>
+        </div>
+    </div>
+
+    <p class="result-text">{{ explanation }}</p>
+    <p class="result-range">For your height of {{ record.height_cm }} cm, a healthy weight is
+        <strong>{{ healthy_range.0 }} to {{ healthy_range.1 }} kg</strong>. You weigh {{ record.weight_kg }} kg.</p>
+
+    <div class="button-row button-row-center">
+        {% if has_goal %}
+            <a href="{% url 'diet' %}" class="btn btn-primary btn-lg">See my diet plan</a>
+        {% else %}
+            <a href="{% url 'goal' %}" class="btn btn-primary btn-lg">Choose my goal</a>
+        {% endif %}
+        <a href="{% url 'progress' %}" class="btn btn-outline btn-lg">View progress</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Choose your goal – FitTrack{% endblock %}
+
+{% block content %}
+<div class="goal-page">
+<div class="page-header">
+    <div>
+        <h1>What's your goal?</h1>
+        <p class="muted">Tell us your goal, training level, and weekly routine so we can tailor your plan. You can change them any time.</p>
+    </div>
+</div>
+
+<form method="post" class="goal-form form">
+    {% csrf_token %}
+    {% if form.errors %}
+        <p class="field-error" role="alert">Please choose a goal, workout frequency, activity level, and workout level.</p>
+    {% endif %}
+    <div class="grid-3">
+
+        <!-- Each card is a <label> around a hidden radio button, so clicking the card selects it -->
+        <label class="goal-card">
+            <input type="radio" name="fitness_goal" value="weight_loss" {% if form.fitness_goal.value == 'weight_loss' %}checked{% endif %} required>
+            <svg class="goal-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="14" fill="var(--accent-blue)"/>
+                <polyline points="12,16 21,25 27,19 36,30" fill="none" stroke="var(--accent-blue-text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="29,30 36,30 36,23" fill="none" stroke="var(--accent-blue-text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2>Weight loss</h2>
+            <p>Lose fat steadily with a calorie deficit, more protein and regular cardio.</p>
+        </label>
+
+        <label class="goal-card">
+            <input type="radio" name="fitness_goal" value="muscle_gain" {% if form.fitness_goal.value == 'muscle_gain' %}checked{% endif %}>
+            <svg class="goal-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="14" fill="var(--accent-peach)"/>
+                <rect x="9" y="18" width="5" height="12" rx="2" fill="var(--accent-peach-text)"/>
+                <rect x="14" y="15" width="5" height="18" rx="2" fill="var(--accent-peach-text)"/>
+                <rect x="29" y="15" width="5" height="18" rx="2" fill="var(--accent-peach-text)"/>
+                <rect x="34" y="18" width="5" height="12" rx="2" fill="var(--accent-peach-text)"/>
+                <rect x="19" y="22" width="10" height="4" fill="var(--accent-peach-text)"/>
+            </svg>
+            <h2>Muscle gain</h2>
+            <p>Build strength with progressive weight training and enough food to grow.</p>
+        </label>
+
+        <label class="goal-card">
+            <input type="radio" name="fitness_goal" value="maintenance" {% if form.fitness_goal.value == 'maintenance' %}checked{% endif %}>
+            <svg class="goal-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="14" fill="var(--primary-tint)"/>
+                <path d="M24 35 C14 28 11 23 11 19 a6.5 6.5 0 0 1 13-2 a6.5 6.5 0 0 1 13 2 c0 4-3 9-13 16z" fill="none" stroke="var(--eyebrow)" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <h2>Maintenance</h2>
+            <p>Stay where you are, with balanced meals and a mix of strength and cardio.</p>
+        </label>
+    </div>
+
+    <div class="grid-3 workout-preferences">
+        <div class="form-group">
+            <label for="{{ form.workout_days_per_week.id_for_label }}">{{ form.workout_days_per_week.label }}</label>
+            {{ form.workout_days_per_week }}
+        </div>
+        <div class="form-group">
+            <label for="{{ form.activity_level.id_for_label }}">{{ form.activity_level.label }}</label>
+            {{ form.activity_level }}
+            <span class="field-help">Choose the option that best describes your usual day, not only your workout.</span>
+        </div>
+        <div class="form-group">
+            <label for="{{ form.workout_difficulty.id_for_label }}">{{ form.workout_difficulty.label }}</label>
+            {{ form.workout_difficulty }}
+            <span class="field-help">{{ form.workout_difficulty.help_text }}</span>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save preferences and see my plan</button>
+</form>
+</div>
+{% endblock %}

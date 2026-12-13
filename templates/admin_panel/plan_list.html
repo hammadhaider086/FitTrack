@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if kind == 'diet' %}Diet plans{% else %}Workout plans{% endif %} – FitTrack{% endblock %}
+
+{% block content %}
+<div class="page-header admin-page-header">
+    <div>
+        <p class="admin-eyebrow">PLAN MANAGEMENT</p>
+        <h1>{% if kind == 'diet' %}Diet plans{% else %}Workout plans{% endif %}</h1>
+        <p class="muted">Diet and workout records are paired by the existing goal and BMI matching system.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'admin_plan_add' %}?kind={{ kind }}">Create {% if kind == 'diet' %}diet{% else %}workout{% endif %} plan</a>
+</div>
+
+<section class="card admin-panel-card">
+    <form method="get" class="admin-filter-form">
+        <input type="hidden" name="kind" value="{{ kind }}">
+        <label class="sr-only" for="plan-search">Search plans</label>
+        <input id="plan-search" type="search" name="q" value="{{ query }}" placeholder="Search title or plan content">
+        <label class="sr-only" for="plan-goal">Fitness goal</label>
+        <select id="plan-goal" name="goal">
+            <option value="">All goals</option>
+            {% for value, label in goal_choices %}
+                <option value="{{ value }}" {% if goal == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        {% if kind == 'workout' %}
+            <label class="sr-only" for="plan-difficulty">Workout difficulty</label>
+            <select id="plan-difficulty" name="difficulty">
+                <option value="">All difficulty levels</option>
+                {% for value, label in difficulty_choices %}
+                    <option value="{{ value }}" {% if difficulty == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        {% endif %}
+        <button class="btn btn-primary" type="submit">Filter</button>
+        {% if query or goal or difficulty %}<a class="btn btn-outline" href="{% if kind == 'diet' %}{% url 'admin_diet_plans' %}{% else %}{% url 'admin_workout_plans' %}{% endif %}">Clear</a>{% endif %}
+    </form>
+
+    <div class="table-card admin-table-wrap">
+        <table class="table admin-table">
+            <thead>
+                {% if kind == 'diet' %}
+                    <tr><th>Plan</th><th>Goal</th><th>BMI category</th><th>Daily calories</th><th>Updated</th><th></th></tr>
+                {% else %}
+                    <tr><th>Routine</th><th>Goal</th><th>BMI category</th><th>Difficulty</th><th>Updated</th><th></th></tr>
+                {% endif %}
+            </thead>
+            <tbody>
+                {% for plan in plans %}
+                    <tr>
+                        <td><strong>{{ plan.title }}</strong><small class="admin-table-summary">{% if kind == 'diet' %}{{ plan.diet_plan|truncatechars:90 }}{% else %}{{ plan.workout_plan|truncatechars:90 }}{% endif %}</small></td>
+                        <td>{{ plan.get_goal_display }}</td>
+                        <td>{{ plan.bmi_category }}</td>
+                        {% if kind == 'diet' %}
+                            <td>{{ plan.daily_calories }} kcal</td>
+                        {% else %}
+                            <td><span class="admin-difficulty difficulty-{{ plan.workout_difficulty }}">{{ plan.get_workout_difficulty_display }}</span></td>
+                        {% endif %}
+                        <td>{{ plan.updated_at|date:"j M Y" }}</td>
+                        <td>
+                            <div class="admin-row-actions">
+                                <a class="btn btn-outline btn-sm" href="{% url 'admin_plan_edit' plan.pk %}?kind={{ kind }}">Edit</a>
+                                <form method="post" action="{% url 'admin_plan_delete' plan.pk %}" data-confirm="Delete this paired diet and workout plan? Users matched to it will no longer have a plan.">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="kind" value="{{ kind }}">
+                                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="admin-empty-cell" colspan="6">No plans found. Create a paired diet and workout plan to begin.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'admin_panel/pagination.html' %}
+</section>
+{% endblock %}

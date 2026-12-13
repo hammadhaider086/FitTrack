@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Create account – FitTrack{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+
+    <!-- Left: the form -->
+    <div class="card auth-card">
+        <h1>Create your account</h1>
+        <p class="muted">It takes a minute. Then we'll check your BMI and build your plan.</p>
+        <p class="registration-required-note"><span class="required-mark" aria-hidden="true">*</span> Required fields</p>
+
+        <form method="post" novalidate class="form">
+            {% csrf_token %}
+
+            {# Show each field of the form with its label and any error message #}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if field.field.required %}
+                            <span class="required-mark" aria-hidden="true">*</span>
+                        {% else %}
+                            <span class="optional-label">Optional</span>
+                        {% endif %}
+                    </label>
+                    {{ field }}
+                    {% if field.name == 'password1' %}
+                        <small class="hint">Use at least 6 characters.</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    </div>
+
+    <!-- Right: what you get after signing up -->
+    <aside class="auth-side">
+        <h2>What you get</h2>
+        <ul class="check-list">
+            <li>Your BMI and a healthy weight range for your height</li>
+            <li>One of 12 diet plans with daal, chapati, karahi and more</li>
+            <li>A Monday to Saturday workout with sets and reps</li>
+            <li>A progress chart and a daily workout streak</li>
+        </ul>
+    </aside>
+</div>
+{% endblock %}

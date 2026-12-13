@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+
+{% block title %}Progress – FitTrack{% endblock %}
+
+{% block content %}
+<header class="progress-header">
+    <div>
+        <p class="progress-eyebrow">YOUR PROGRESS</p>
+        <h1>Your progress</h1>
+        <p>Your saved BMI checks and completed workouts, over time.</p>
+    </div>
+    <a href="{% url 'bmi' %}" class="progress-header-action">Add a new check</a>
+</header>
+
+{% if total_exercises_completed %}
+    <section class="card exercise-progress-panel">
+        <div class="section-heading-row">
+            <div>
+                <h2 class="section-heading">Workout checklist progress</h2>
+                <p class="muted">Your completed exercise check-offs, saved by date.</p>
+            </div>
+            <a href="{% url 'workout' %}" class="btn btn-outline">Open workout plan</a>
+        </div>
+        <div class="grid-3">
+            <article class="card stat-card">
+                <h3 class="stat-title">Exercises completed</h3>
+                <p class="stat-value">{{ total_exercises_completed }}</p>
+                <p class="stat-note">Total check-offs saved</p>
+            </article>
+            <article class="card stat-card">
+                <h3 class="stat-title">This week</h3>
+                <p class="stat-value">{{ completed_this_week }} <small>/ {{ planned_this_week }}</small></p>
+                <p class="stat-note">Exercises checked off so far</p>
+            </article>
+            <article class="card stat-card">
+                <h3 class="stat-title">Weekly completion</h3>
+                <p class="stat-value">{{ completion_percent }}<small>%</small></p>
+                <p class="stat-note">Based on your scheduled exercises up to today</p>
+                <div class="exercise-progress-track weekly-progress-track" role="progressbar"
+                     aria-label="Weekly workout completion"
+                     aria-valuemin="0" aria-valuemax="100"
+                     aria-valuenow="{{ completion_percent }}">
+                    <span style="width: {{ completion_percent }}%"></span>
+                </div>
+            </article>
+        </div>
+        <div class="exercise-history">
+            <h3>Completed workouts by date</h3>
+            <div class="exercise-history-list">
+                {% for group in exercise_history %}
+                    <details class="exercise-date-card">
+                        <summary>
+                            <span class="exercise-date-label">
+                                <time datetime="{{ group.date|date:'Y-m-d' }}">{{ group.date|date:"j M Y" }}</time>
+                                <small>{{ group.entries|length }} completed exercise{{ group.entries|length|pluralize }}</small>
+                            </span>
+                            <span class="exercise-date-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <ul>
+                            {% for log in group.entries %}
+                                <li>
+                                    <span class="exercise-history-day">{{ log.day_label }}</span>
+                                    <span>{{ log.exercise }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endif %}
+
+{% if not records %}
+    <section class="card empty-state">
+        <h2>No records yet</h2>
+        <p class="muted">Your chart appears after your first BMI check.</p>
+        <a href="{% url 'bmi' %}" class="btn btn-primary">Check my BMI</a>
+    </section>
+{% else %}
+
+    <!-- Summary numbers -->
+    <div class="grid-3">
+        <section class="card stat-card">
+            <h2 class="stat-title">Checks saved</h2>
+            <p class="stat-value">{{ records|length }}</p>
+        </section>
+        <section class="card stat-card">
+            <h2 class="stat-title">Current weight</h2>
+            <p class="stat-value">{{ records.0.weight_kg }} <small>kg</small></p>
+        </section>
+        <section class="card stat-card">
+            <h2 class="stat-title">Change since first check</h2>
+            {% if weight_change is None %}
+                <p class="stat-value">–</p>
+                <p class="stat-note">Add one more check to see your change.</p>
+            {% else %}
+                <!-- stringformat:"+.1f" shows a + or - sign, e.g. "-5.5" -->
+                <p class="stat-value">{{ weight_change|stringformat:"+.1f" }} <small>kg</small></p>
+            {% endif %}
+        </section>
+    </div>
+
+    <section class="progress-chart-grid" aria-label="Progress charts">
+        <article class="card progress-chart-card">
+            <h2>Weight trend</h2>
+            <p class="muted">Your saved weight checks over time.</p>
+            <div class="chart-box">
+                <canvas id="weight-chart" aria-label="Line chart of weight over time" role="img"></canvas>
+            </div>
+        </article>
+        <article class="card progress-chart-card">
+            <h2>BMI trend</h2>
+            <p class="muted">Your saved BMI checks over time.</p>
+            <div class="chart-box">
+                <canvas id="bmi-chart" aria-label="Line chart of BMI over time" role="img"></canvas>
+            </div>
+        </article>
+    </section>
+
+    <!-- History table -->
+    <section class="card table-card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Weight</th>
+                    <th>Height</th>
+                    <th>BMI</th>
+                    <th>Category</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td>{{ record.date|date:"j M Y" }}</td>
+                        <td>{{ record.weight_kg }} kg</td>
+                        <td>{{ record.height_cm }} cm</td>
+                        <td><strong>{{ record.bmi|floatformat:1 }}</strong></td>
+                        <td><span class="badge {{ record.badge_class }}">{{ record.category }}</span></td>
+                        <td class="cell-right">
+                            <!-- data-confirm: main.js asks "are you sure?" before deleting -->
+                            <form method="post" action="{% url 'delete_record' record.id %}"
+                                  data-confirm="Delete this record from {{ record.date|date:'j M Y' }}?">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-text-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endif %}
+{% endblock %}
+
+
+{% block extra_js %}
+{% if records %}
+    {{ chart_data|json_script:"chart-data" }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        const data = JSON.parse(document.getElementById('chart-data').textContent);
+        const chartConfigs = [
+            { id: 'weight-chart', key: 'weights', label: 'Weight (kg)', color: '--chart-primary', axis: 'Weight (kg)' },
+            { id: 'bmi-chart', key: 'bmis', label: 'BMI', color: '--chart-secondary', axis: 'BMI' },
+        ];
+        chartConfigs.forEach(function (config) {
+            const styles = getComputedStyle(document.documentElement);
+            const color = styles.getPropertyValue(config.color).trim();
+            new Chart(document.getElementById(config.id), {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: config.label,
+                        data: data[config.key],
+                        borderColor: color,
+                        backgroundColor: color,
+                        pointBackgroundColor: color,
+                        pointRadius: 3,
+                        tension: 0.3,
+                    }],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: styles.getPropertyValue('--surface').trim(),
+                            titleColor: styles.getPropertyValue('--text').trim(),
+                            bodyColor: styles.getPropertyValue('--text').trim(),
+                            borderColor: styles.getPropertyValue('--border').trim(),
+                            borderWidth: 1,
+                        },
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: styles.getPropertyValue('--text-muted').trim() },
+                            grid: { color: styles.getPropertyValue('--border').trim() },
+                        },
+                        y: {
+                            title: { display: true, text: config.axis, color: styles.getPropertyValue('--text-muted').trim() },
+                            ticks: { color: styles.getPropertyValue('--text-muted').trim() },
+                            grid: { color: styles.getPropertyValue('--border').trim() },
+                        },
+                    },
+                },
+            });
+        });
+    </script>
+{% endif %}
+{% endblock %}

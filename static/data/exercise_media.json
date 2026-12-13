@@ -1,0 +1,1793 @@
+{
+  "license": {
+    "name": "Unlicense",
+    "source": "https://github.com/yuhonas/free-exercise-db"
+  },
+  "exercises": {
+    "ankle_circles": {
+      "anim": "/static/media/exercises/ankle_circles.webp",
+      "gif": "/static/media/exercises/ankle_circles.gif",
+      "poster": "/static/media/exercises/ankle_circles.jpg",
+      "frames": [
+        "/static/media/exercises/ankle_circles_frame_1.jpg",
+        "/static/media/exercises/ankle_circles_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "calves"
+      ],
+      "equipment": "",
+      "steps": [
+        "Use a sturdy object like a squat rack to hold yourself.",
+        "Lift the right leg in the air (just around 2 inches from the floor) and perform a circular motion with the big toe. Pretend that you are drawing a big circle with it. Tip: One circle equals 1 repetition. Breathe normally as you perform the movement.",
+        "When you are done with the right foot, then repeat with the left leg."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Ankle Circles"
+    },
+    "band_pull_aparts": {
+      "anim": "/static/media/exercises/band_pull_aparts.webp",
+      "gif": "/static/media/exercises/band_pull_aparts.gif",
+      "poster": "/static/media/exercises/band_pull_aparts.jpg",
+      "frames": [
+        "/static/media/exercises/band_pull_aparts_frame_1.jpg",
+        "/static/media/exercises/band_pull_aparts_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "bands",
+      "steps": [
+        "Begin with your arms extended straight out in front of you, holding the band with both hands.",
+        "Initiate the movement by performing a reverse fly motion, moving your hands out laterally to your sides.",
+        "Keep your elbows extended as you perform the movement, bringing the band to your chest. Ensure that you keep your shoulders back during the exercise.",
+        "Pause as you complete the movement, returning to the starting position under control."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Band Pull Apart"
+    },
+    "barbell_dumbbell_bench_press": {
+      "anim": "/static/media/exercises/barbell_dumbbell_bench_press.webp",
+      "gif": "/static/media/exercises/barbell_dumbbell_bench_press.gif",
+      "poster": "/static/media/exercises/barbell_dumbbell_bench_press.jpg",
+      "frames": [
+        "/static/media/exercises/barbell_dumbbell_bench_press_frame_1.jpg",
+        "/static/media/exercises/barbell_dumbbell_bench_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Lie back on a flat bench. Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+        "From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.",
+        "After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, place the bar back in the rack."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Barbell Bench Press - Medium Grip"
+    },
+    "barbell_or_goblet_squats": {
+      "anim": "/static/media/exercises/barbell_or_goblet_squats.webp",
+      "gif": "/static/media/exercises/barbell_or_goblet_squats.gif",
+      "poster": "/static/media/exercises/barbell_or_goblet_squats.jpg",
+      "frames": [
+        "/static/media/exercises/barbell_or_goblet_squats_frame_1.jpg",
+        "/static/media/exercises/barbell_or_goblet_squats_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "kettlebells",
+      "steps": [
+        "Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.",
+        "Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.",
+        "At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Goblet Squat"
+    },
+    "barbell_rows": {
+      "anim": "/static/media/exercises/barbell_rows.webp",
+      "gif": "/static/media/exercises/barbell_rows.gif",
+      "poster": "/static/media/exercises/barbell_rows.jpg",
+      "frames": [
+        "/static/media/exercises/barbell_rows_frame_1.jpg",
+        "/static/media/exercises/barbell_rows_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+        "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
+        "Then inhale and slowly lower the barbell back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bent Over Barbell Row"
+    },
+    "bench_press": {
+      "anim": "/static/media/exercises/bench_press.webp",
+      "gif": "/static/media/exercises/bench_press.gif",
+      "poster": "/static/media/exercises/bench_press.jpg",
+      "frames": [
+        "/static/media/exercises/bench_press_frame_1.jpg",
+        "/static/media/exercises/bench_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Lie back on a flat bench. Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+        "From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.",
+        "After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, place the bar back in the rack."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Barbell Bench Press - Medium Grip"
+    },
+    "bent_over_rows": {
+      "anim": "/static/media/exercises/bent_over_rows.webp",
+      "gif": "/static/media/exercises/bent_over_rows.gif",
+      "poster": "/static/media/exercises/bent_over_rows.jpg",
+      "frames": [
+        "/static/media/exercises/bent_over_rows_frame_1.jpg",
+        "/static/media/exercises/bent_over_rows_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+        "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
+        "Then inhale and slowly lower the barbell back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bent Over Barbell Row"
+    },
+    "bicep_curls": {
+      "anim": "/static/media/exercises/bicep_curls.webp",
+      "gif": "/static/media/exercises/bicep_curls.gif",
+      "poster": "/static/media/exercises/bicep_curls.jpg",
+      "frames": [
+        "/static/media/exercises/bicep_curls_frame_1.jpg",
+        "/static/media/exercises/bicep_curls_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "biceps"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
+        "Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.",
+        "Then, inhale and slowly begin to lower the dumbbells back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Dumbbell Bicep Curl"
+    },
+    "bodyweight_squats": {
+      "anim": "/static/media/exercises/bodyweight_squats.webp",
+      "gif": "/static/media/exercises/bodyweight_squats.gif",
+      "poster": "/static/media/exercises/bodyweight_squats.jpg",
+      "frames": [
+        "/static/media/exercises/bodyweight_squats_frame_1.jpg",
+        "/static/media/exercises/bodyweight_squats_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Stand with your feet shoulder width apart. You can place your hands behind your head. This will be your starting position.",
+        "Begin the movement by flexing your knees and hips, sitting back with your hips.",
+        "Continue down to full depth if you are able,and quickly reverse the motion until you return to the starting position. As you squat, keep your head and chest up and push your knees out."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bodyweight Squat"
+    },
+    "box_chair_squats": {
+      "anim": "/static/media/exercises/box_chair_squats.webp",
+      "gif": "/static/media/exercises/box_chair_squats.gif",
+      "poster": "/static/media/exercises/box_chair_squats.jpg",
+      "frames": [
+        "/static/media/exercises/box_chair_squats_frame_1.jpg",
+        "/static/media/exercises/box_chair_squats_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, first set the bar to a position that best matches your height. Once the bar is loaded, step under it and position it across the back of your shoulders.",
+        "Take the bar with your hands facing forward, unlock it and lift it off the rack by extending your legs.",
+        "Move your feet forward about 18 inches in front of the bar. Position your legs using a shoulder width stance with the toes slightly pointed out. Look forward at all times and maintain a neutral or slightly arched spine. This will be your starting position.",
+        "Slowly lower the bar by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper and lower leg breaks 90 degrees.",
+        "Begin to raise the bar as you exhale by pushing the floor with the heels of your feet, extending the knees and returning to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Chair Squat"
+    },
+    "brisk_incline_walk": {
+      "anim": "/static/media/exercises/brisk_incline_walk.webp",
+      "gif": "/static/media/exercises/brisk_incline_walk.gif",
+      "poster": "/static/media/exercises/brisk_incline_walk.jpg",
+      "frames": [
+        "/static/media/exercises/brisk_incline_walk_frame_1.jpg",
+        "/static/media/exercises/brisk_incline_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "brisk_walk": {
+      "anim": "/static/media/exercises/brisk_walk.webp",
+      "gif": "/static/media/exercises/brisk_walk.gif",
+      "poster": "/static/media/exercises/brisk_walk.jpg",
+      "frames": [
+        "/static/media/exercises/brisk_walk_frame_1.jpg",
+        "/static/media/exercises/brisk_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "brisk_walk_jog": {
+      "anim": "/static/media/exercises/brisk_walk_jog.webp",
+      "gif": "/static/media/exercises/brisk_walk_jog.gif",
+      "poster": "/static/media/exercises/brisk_walk_jog.jpg",
+      "frames": [
+        "/static/media/exercises/brisk_walk_jog_frame_1.jpg",
+        "/static/media/exercises/brisk_walk_jog_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "",
+      "steps": [
+        "Running or hiking on trails will get the blood pumping and heart beating almost immediately. Make sure you have good shoes. While you use the muscles in your calves and buttocks to pull yourself up a hill, the knees, joints and ankles absorb the bulk of the pounding coming back down. Take smaller steps as you walk downhill, keep your knees bent to reduce the impact and slow down to avoid falling.",
+        "A 150 lb person can burn over 200 calories for 30 minutes walking uphill, compared to 175 on a flat surface. If running the trail, a 150 lb person can burn well over 500 calories in 30 minutes."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Trail Running/Walking"
+    },
+    "cable_rows": {
+      "anim": "/static/media/exercises/cable_rows.webp",
+      "gif": "/static/media/exercises/cable_rows.gif",
+      "poster": "/static/media/exercises/cable_rows.jpg",
+      "frames": [
+        "/static/media/exercises/cable_rows_frame_1.jpg",
+        "/static/media/exercises/cable_rows_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "equipment": "cable",
+      "steps": [
+        "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+        "Lean over as you keep the natural alignment of your back and grab the V-bar handles.",
+        "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.",
+        "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Cable Rows"
+    },
+    "calf_raises": {
+      "anim": "/static/media/exercises/calf_raises.webp",
+      "gif": "/static/media/exercises/calf_raises.gif",
+      "poster": "/static/media/exercises/calf_raises.jpg",
+      "frames": [
+        "/static/media/exercises/calf_raises_frame_1.jpg",
+        "/static/media/exercises/calf_raises_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "calves"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "Adjust the padded lever of the calf raise machine to fit your height.",
+        "Place your shoulders under the pads provided and position your toes facing forward (or using any of the two other positions described at the beginning of the chapter). The balls of your feet should be secured on top of the calf block with the heels extending off it. Push the lever up by extending your hips and knees until your torso is standing erect. The knees should be kept with a slight bend; never locked. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.",
+        "Raise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down.",
+        "Go back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Standing Calf Raises"
+    },
+    "chair_squats": {
+      "anim": "/static/media/exercises/chair_squats.webp",
+      "gif": "/static/media/exercises/chair_squats.gif",
+      "poster": "/static/media/exercises/chair_squats.jpg",
+      "frames": [
+        "/static/media/exercises/chair_squats_frame_1.jpg",
+        "/static/media/exercises/chair_squats_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, first set the bar to a position that best matches your height. Once the bar is loaded, step under it and position it across the back of your shoulders.",
+        "Take the bar with your hands facing forward, unlock it and lift it off the rack by extending your legs.",
+        "Move your feet forward about 18 inches in front of the bar. Position your legs using a shoulder width stance with the toes slightly pointed out. Look forward at all times and maintain a neutral or slightly arched spine. This will be your starting position.",
+        "Slowly lower the bar by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper and lower leg breaks 90 degrees.",
+        "Begin to raise the bar as you exhale by pushing the floor with the heels of your feet, extending the knees and returning to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Chair Squat"
+    },
+    "chest_press": {
+      "anim": "/static/media/exercises/chest_press.webp",
+      "gif": "/static/media/exercises/chest_press.gif",
+      "poster": "/static/media/exercises/chest_press.jpg",
+      "frames": [
+        "/static/media/exercises/chest_press_frame_1.jpg",
+        "/static/media/exercises/chest_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "equipment": "cable",
+      "steps": [
+        "Adjust the weight to an appropriate amount and be seated, grasping the handles. Your upper arms should be about 45 degrees to the body, with your head and chest up. The elbows should be bent to about 90 degrees. This will be your starting position.",
+        "Begin by extending through the elbow, pressing the handles together straight in front of you. Keep your shoulder blades retracted as you execute the movement.",
+        "After pausing at full extension, return to the starting position, keeping tension on the cables.",
+        "You can also execute this movement with your back off the pad, at an incline or decline, or alternate hands."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Cable Chest Press"
+    },
+    "comfortable_pace_walk": {
+      "anim": "/static/media/exercises/comfortable_pace_walk.webp",
+      "gif": "/static/media/exercises/comfortable_pace_walk.gif",
+      "poster": "/static/media/exercises/comfortable_pace_walk.jpg",
+      "frames": [
+        "/static/media/exercises/comfortable_pace_walk_frame_1.jpg",
+        "/static/media/exercises/comfortable_pace_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "comfortable_walk": {
+      "anim": "/static/media/exercises/comfortable_walk.webp",
+      "gif": "/static/media/exercises/comfortable_walk.gif",
+      "poster": "/static/media/exercises/comfortable_walk.jpg",
+      "frames": [
+        "/static/media/exercises/comfortable_walk_frame_1.jpg",
+        "/static/media/exercises/comfortable_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "cool_down_walk": {
+      "anim": "/static/media/exercises/cool_down_walk.webp",
+      "gif": "/static/media/exercises/cool_down_walk.gif",
+      "poster": "/static/media/exercises/cool_down_walk.jpg",
+      "frames": [
+        "/static/media/exercises/cool_down_walk_frame_1.jpg",
+        "/static/media/exercises/cool_down_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "cycling": {
+      "anim": "/static/media/exercises/cycling.webp",
+      "gif": "/static/media/exercises/cycling.gif",
+      "poster": "/static/media/exercises/cycling.jpg",
+      "frames": [
+        "/static/media/exercises/cycling_frame_1.jpg",
+        "/static/media/exercises/cycling_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "other",
+      "steps": [
+        "To begin, seat yourself on the bike and adjust the seat to your height."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bicycling"
+    },
+    "cycling_or_brisk_walk": {
+      "anim": "/static/media/exercises/cycling_or_brisk_walk.webp",
+      "gif": "/static/media/exercises/cycling_or_brisk_walk.gif",
+      "poster": "/static/media/exercises/cycling_or_brisk_walk.jpg",
+      "frames": [
+        "/static/media/exercises/cycling_or_brisk_walk_frame_1.jpg",
+        "/static/media/exercises/cycling_or_brisk_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "other",
+      "steps": [
+        "To begin, seat yourself on the bike and adjust the seat to your height."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bicycling"
+    },
+    "cycling_or_easy_walk": {
+      "anim": "/static/media/exercises/cycling_or_easy_walk.webp",
+      "gif": "/static/media/exercises/cycling_or_easy_walk.gif",
+      "poster": "/static/media/exercises/cycling_or_easy_walk.jpg",
+      "frames": [
+        "/static/media/exercises/cycling_or_easy_walk_frame_1.jpg",
+        "/static/media/exercises/cycling_or_easy_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "other",
+      "steps": [
+        "To begin, seat yourself on the bike and adjust the seat to your height."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bicycling"
+    },
+    "cycling_or_swimming": {
+      "anim": "/static/media/exercises/cycling_or_swimming.webp",
+      "gif": "/static/media/exercises/cycling_or_swimming.gif",
+      "poster": "/static/media/exercises/cycling_or_swimming.jpg",
+      "frames": [
+        "/static/media/exercises/cycling_or_swimming_frame_1.jpg",
+        "/static/media/exercises/cycling_or_swimming_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "other",
+      "steps": [
+        "To begin, seat yourself on the bike and adjust the seat to your height."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bicycling"
+    },
+    "dead_bug": {
+      "anim": "/static/media/exercises/dead_bug.webp",
+      "gif": "/static/media/exercises/dead_bug.gif",
+      "poster": "/static/media/exercises/dead_bug.jpg",
+      "frames": [
+        "/static/media/exercises/dead_bug_frame_1.jpg",
+        "/static/media/exercises/dead_bug_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Begin lying on your back with your hands extended above you toward the ceiling.",
+        "Bring your feet, knees, and hips up to 90 degrees.",
+        "Exhale hard to bring your ribcage down and flatten your back onto the floor, rotating your pelvis up and squeezing your glutes. Hold this position throughout the movement. This will be your starting position.",
+        "Initiate the exercise by extending one leg, straightening the knee and hip to bring the leg just above the ground.",
+        "Maintain the position of your lumbar and pelvis as you perform the movement, as your back is going to want to arch.",
+        "Stay tight and return the working leg to the starting position.",
+        "Repeat on the opposite side, alternating until the set is complete."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Dead Bug"
+    },
+    "deadlifts": {
+      "anim": "/static/media/exercises/deadlifts.webp",
+      "gif": "/static/media/exercises/deadlifts.gif",
+      "poster": "/static/media/exercises/deadlifts.jpg",
+      "frames": [
+        "/static/media/exercises/deadlifts_frame_1.jpg",
+        "/static/media/exercises/deadlifts_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "lower back"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Stand in front of a loaded barbell.",
+        "While keeping the back as straight as possible, bend your knees, bend forward and grasp the bar using a medium (shoulder width) overhand grip. This will be the starting position of the exercise. Tip: If it is difficult to hold on to the bar with this grip, alternate your grip or use wrist straps.",
+        "While holding the bar, start the lift by pushing with your legs while simultaneously getting your torso to the upright position as you breathe out. In the upright position, stick your chest out and contract the back by bringing the shoulder blades back. Think of how the soldiers in the military look when they are in standing in attention.",
+        "Go back to the starting position by bending at the knees while simultaneously leaning the torso forward at the waist while keeping the back straight. When the weights on the bar touch the floor you are back at the starting position and ready to perform another repetition.",
+        "Perform the amount of repetitions prescribed in the program."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Barbell Deadlift"
+    },
+    "dumbbell_bench_press": {
+      "anim": "/static/media/exercises/dumbbell_bench_press.webp",
+      "gif": "/static/media/exercises/dumbbell_bench_press.gif",
+      "poster": "/static/media/exercises/dumbbell_bench_press.jpg",
+      "frames": [
+        "/static/media/exercises/dumbbell_bench_press_frame_1.jpg",
+        "/static/media/exercises/dumbbell_bench_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
+        "Then, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.",
+        "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.",
+        "Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+        "Repeat the movement for the prescribed amount of repetitions of your training program."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Dumbbell Bench Press"
+    },
+    "dumbbell_rows": {
+      "anim": "/static/media/exercises/dumbbell_rows.webp",
+      "gif": "/static/media/exercises/dumbbell_rows.gif",
+      "poster": "/static/media/exercises/dumbbell_rows.jpg",
+      "frames": [
+        "/static/media/exercises/dumbbell_rows_frame_1.jpg",
+        "/static/media/exercises/dumbbell_rows_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "With a dumbbell in each hand (palms facing your torso), bend your knees slightly and bring your torso forward by bending at the waist; as you bend make sure to keep your back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The weights should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+        "While keeping the torso stationary, lift the dumbbells to your side (as you breathe out), keeping the elbows close to the body (do not exert any force with the forearm other than holding the weights). On the top contracted position, squeeze the back muscles and hold for a second.",
+        "Slowly lower the weight again to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bent Over Two-Dumbbell Row"
+    },
+    "dumbbell_shoulder_press": {
+      "anim": "/static/media/exercises/dumbbell_shoulder_press.webp",
+      "gif": "/static/media/exercises/dumbbell_shoulder_press.gif",
+      "poster": "/static/media/exercises/dumbbell_shoulder_press.jpg",
+      "frames": [
+        "/static/media/exercises/dumbbell_shoulder_press_frame_1.jpg",
+        "/static/media/exercises/dumbbell_shoulder_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.",
+        "Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.",
+        "Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.",
+        "Now, exhale and push the dumbbells upward until they touch at the top.",
+        "Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Dumbbell Shoulder Press"
+    },
+    "easy_jog_or_cycling": {
+      "anim": "/static/media/exercises/easy_jog_or_cycling.webp",
+      "gif": "/static/media/exercises/easy_jog_or_cycling.gif",
+      "poster": "/static/media/exercises/easy_jog_or_cycling.jpg",
+      "frames": [
+        "/static/media/exercises/easy_jog_or_cycling_frame_1.jpg",
+        "/static/media/exercises/easy_jog_or_cycling_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "other",
+      "steps": [
+        "To begin, seat yourself on the bike and adjust the seat to your height."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bicycling"
+    },
+    "face_pulls": {
+      "anim": "/static/media/exercises/face_pulls.webp",
+      "gif": "/static/media/exercises/face_pulls.gif",
+      "poster": "/static/media/exercises/face_pulls.jpg",
+      "frames": [
+        "/static/media/exercises/face_pulls_frame_1.jpg",
+        "/static/media/exercises/face_pulls_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "cable",
+      "steps": [
+        "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Face Pull"
+    },
+    "farmer_carries": {
+      "anim": "/static/media/exercises/farmer_carries.webp",
+      "gif": "/static/media/exercises/farmer_carries.gif",
+      "poster": "/static/media/exercises/farmer_carries.jpg",
+      "frames": [
+        "/static/media/exercises/farmer_carries_frame_1.jpg",
+        "/static/media/exercises/farmer_carries_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "forearms"
+      ],
+      "equipment": "other",
+      "steps": [
+        "There are various implements that can be used for the farmers walk. These can also be performed with heavy dumbbells or short bars if these implements aren't available. Begin by standing between the implements.",
+        "After gripping the handles, lift them up by driving through your heels, keeping your back straight and your head up.",
+        "Walk taking short, quick steps, and don't forget to breathe. Move for a given distance, typically 50-100 feet, as fast as possible."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Farmer's Walk"
+    },
+    "farmers_walk_with_light_dumbbells": {
+      "anim": "/static/media/exercises/farmers_walk_with_light_dumbbells.webp",
+      "gif": "/static/media/exercises/farmers_walk_with_light_dumbbells.gif",
+      "poster": "/static/media/exercises/farmers_walk_with_light_dumbbells.jpg",
+      "frames": [
+        "/static/media/exercises/farmers_walk_with_light_dumbbells_frame_1.jpg",
+        "/static/media/exercises/farmers_walk_with_light_dumbbells_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "forearms"
+      ],
+      "equipment": "other",
+      "steps": [
+        "There are various implements that can be used for the farmers walk. These can also be performed with heavy dumbbells or short bars if these implements aren't available. Begin by standing between the implements.",
+        "After gripping the handles, lift them up by driving through your heels, keeping your back straight and your head up.",
+        "Walk taking short, quick steps, and don't forget to breathe. Move for a given distance, typically 50-100 feet, as fast as possible."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Farmer's Walk"
+    },
+    "flat_brisk_walk": {
+      "anim": "/static/media/exercises/flat_brisk_walk.webp",
+      "gif": "/static/media/exercises/flat_brisk_walk.gif",
+      "poster": "/static/media/exercises/flat_brisk_walk.jpg",
+      "frames": [
+        "/static/media/exercises/flat_brisk_walk_frame_1.jpg",
+        "/static/media/exercises/flat_brisk_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "flat_surface_walk": {
+      "anim": "/static/media/exercises/flat_surface_walk.webp",
+      "gif": "/static/media/exercises/flat_surface_walk.gif",
+      "poster": "/static/media/exercises/flat_surface_walk.jpg",
+      "frames": [
+        "/static/media/exercises/flat_surface_walk_frame_1.jpg",
+        "/static/media/exercises/flat_surface_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "flat_walk": {
+      "anim": "/static/media/exercises/flat_walk.webp",
+      "gif": "/static/media/exercises/flat_walk.gif",
+      "poster": "/static/media/exercises/flat_walk.jpg",
+      "frames": [
+        "/static/media/exercises/flat_walk_frame_1.jpg",
+        "/static/media/exercises/flat_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "gentle_cycling_or_walking": {
+      "anim": "/static/media/exercises/gentle_cycling_or_walking.webp",
+      "gif": "/static/media/exercises/gentle_cycling_or_walking.gif",
+      "poster": "/static/media/exercises/gentle_cycling_or_walking.jpg",
+      "frames": [
+        "/static/media/exercises/gentle_cycling_or_walking_frame_1.jpg",
+        "/static/media/exercises/gentle_cycling_or_walking_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "other",
+      "steps": [
+        "To begin, seat yourself on the bike and adjust the seat to your height."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bicycling"
+    },
+    "glute_bridges": {
+      "anim": "/static/media/exercises/glute_bridges.webp",
+      "gif": "/static/media/exercises/glute_bridges.gif",
+      "poster": "/static/media/exercises/glute_bridges.jpg",
+      "frames": [
+        "/static/media/exercises/glute_bridges_frame_1.jpg",
+        "/static/media/exercises/glute_bridges_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "glutes"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Begin seated on the ground with a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise. Roll the bar so that it is directly above your hips, and lay down flat on the floor.",
+        "Begin the movement by driving through with your heels, extending your hips vertically through the bar. Your weight should be supported by your upper back and the heels of your feet.",
+        "Extend as far as possible, then reverse the motion to return to the starting position."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Barbell Glute Bridge"
+    },
+    "goblet_squats": {
+      "anim": "/static/media/exercises/goblet_squats.webp",
+      "gif": "/static/media/exercises/goblet_squats.gif",
+      "poster": "/static/media/exercises/goblet_squats.jpg",
+      "frames": [
+        "/static/media/exercises/goblet_squats_frame_1.jpg",
+        "/static/media/exercises/goblet_squats_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "kettlebells",
+      "steps": [
+        "Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.",
+        "Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.",
+        "At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Goblet Squat"
+    },
+    "hammer_curls": {
+      "anim": "/static/media/exercises/hammer_curls.webp",
+      "gif": "/static/media/exercises/hammer_curls.gif",
+      "poster": "/static/media/exercises/hammer_curls.jpg",
+      "frames": [
+        "/static/media/exercises/hammer_curls_frame_1.jpg",
+        "/static/media/exercises/hammer_curls_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "biceps"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
+        "The palms of the hands should be facing your torso. This will be your starting position.",
+        "Now, while holding your upper arm stationary, exhale and curl the weight forward while contracting the biceps. Continue to raise the weight until the biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief moment as you squeeze the biceps. Tip: Focus on keeping the elbow stationary and only moving your forearm.",
+        "After the brief pause, inhale and slowly begin the lower the dumbbells back down to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Hammer Curls"
+    },
+    "hamstring_curls": {
+      "anim": "/static/media/exercises/hamstring_curls.webp",
+      "gif": "/static/media/exercises/hamstring_curls.gif",
+      "poster": "/static/media/exercises/hamstring_curls.jpg",
+      "frames": [
+        "/static/media/exercises/hamstring_curls_frame_1.jpg",
+        "/static/media/exercises/hamstring_curls_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "Adjust the machine lever to fit your height and sit on the machine with your back against the back support pad.",
+        "Place the back of lower leg on top of padded lever (just a few inches under the calves) and secure the lap pad against your thighs, just above the knees. Then grasp the side handles on the machine as you point your toes straight (or you can also use any of the other two stances) and ensure that the legs are fully straight right in front of you. This will be your starting position.",
+        "As you exhale, pull the machine lever as far as possible to the back of your thighs by flexing at the knees. Keep your torso stationary at all times. Hold the contracted position for a second.",
+        "Slowly return to the starting position as you breathe in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Leg Curl"
+    },
+    "hamstring_stretching": {
+      "anim": "/static/media/exercises/hamstring_stretching.webp",
+      "gif": "/static/media/exercises/hamstring_stretching.gif",
+      "poster": "/static/media/exercises/hamstring_stretching.jpg",
+      "frames": [
+        "/static/media/exercises/hamstring_stretching_frame_1.jpg",
+        "/static/media/exercises/hamstring_stretching_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "equipment": "",
+      "steps": [
+        "Lie on your back with one leg extended above you, with the hip at ninety degrees. Keep the other leg flat on the floor.",
+        "Loop a belt, band, or rope over the ball of your foot. This will be your starting position.",
+        "Pull on the belt to create tension in the calves and hamstrings. Hold this stretch for 10-30 seconds, and repeat with the other leg."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Hamstring Stretch"
+    },
+    "incline_dumbbell_press": {
+      "anim": "/static/media/exercises/incline_dumbbell_press.webp",
+      "gif": "/static/media/exercises/incline_dumbbell_press.gif",
+      "poster": "/static/media/exercises/incline_dumbbell_press.jpg",
+      "frames": [
+        "/static/media/exercises/incline_dumbbell_press_frame_1.jpg",
+        "/static/media/exercises/incline_dumbbell_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Lie back on an incline bench with a dumbbell in each hand atop your thighs. The palms of your hands will be facing each other.",
+        "Then, using your thighs to help push the dumbbells up, lift the dumbbells one at a time so that you can hold them at shoulder width.",
+        "Once you have the dumbbells raised to shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position.",
+        "Be sure to keep full control of the dumbbells at all times. Then breathe out and push the dumbbells up with your chest.",
+        "Lock your arms at the top, hold for a second, and then start slowly lowering the weight. Tip Ideally, lowering the weights should take about twice as long as raising them.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, place the dumbbells back on your thighs and then on the floor. This is the safest manner to release the dumbbells."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Incline Dumbbell Press"
+    },
+    "incline_press": {
+      "anim": "/static/media/exercises/incline_press.webp",
+      "gif": "/static/media/exercises/incline_press.gif",
+      "poster": "/static/media/exercises/incline_press.jpg",
+      "frames": [
+        "/static/media/exercises/incline_press_frame_1.jpg",
+        "/static/media/exercises/incline_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Lie back on an incline bench with a dumbbell in each hand atop your thighs. The palms of your hands will be facing each other.",
+        "Then, using your thighs to help push the dumbbells up, lift the dumbbells one at a time so that you can hold them at shoulder width.",
+        "Once you have the dumbbells raised to shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position.",
+        "Be sure to keep full control of the dumbbells at all times. Then breathe out and push the dumbbells up with your chest.",
+        "Lock your arms at the top, hold for a second, and then start slowly lowering the weight. Tip Ideally, lowering the weights should take about twice as long as raising them.",
+        "Repeat the movement for the prescribed amount of repetitions.",
+        "When you are done, place the dumbbells back on your thighs and then on the floor. This is the safest manner to release the dumbbells."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Incline Dumbbell Press"
+    },
+    "incline_push_ups": {
+      "anim": "/static/media/exercises/incline_push_ups.webp",
+      "gif": "/static/media/exercises/incline_push_ups.gif",
+      "poster": "/static/media/exercises/incline_push_ups.jpg",
+      "frames": [
+        "/static/media/exercises/incline_push_ups_frame_1.jpg",
+        "/static/media/exercises/incline_push_ups_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Stand facing bench or sturdy elevated platform. Place hands on edge of bench or platform, slightly wider than shoulder width.",
+        "Position forefoot back from bench or platform with arms and body straight. Arms should be perpendicular to body. Keeping body straight, lower chest to edge of box or platform by bending arms.",
+        "Push body up until arms are extended. Repeat."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Incline Push-Up"
+    },
+    "incline_treadmill_walk": {
+      "anim": "/static/media/exercises/incline_treadmill_walk.webp",
+      "gif": "/static/media/exercises/incline_treadmill_walk.gif",
+      "poster": "/static/media/exercises/incline_treadmill_walk.jpg",
+      "frames": [
+        "/static/media/exercises/incline_treadmill_walk_frame_1.jpg",
+        "/static/media/exercises/incline_treadmill_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "interval_walk": {
+      "anim": "/static/media/exercises/interval_walk.webp",
+      "gif": "/static/media/exercises/interval_walk.gif",
+      "poster": "/static/media/exercises/interval_walk.jpg",
+      "frames": [
+        "/static/media/exercises/interval_walk_frame_1.jpg",
+        "/static/media/exercises/interval_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "kettlebell_swings": {
+      "anim": "/static/media/exercises/kettlebell_swings.webp",
+      "gif": "/static/media/exercises/kettlebell_swings.gif",
+      "poster": "/static/media/exercises/kettlebell_swings.jpg",
+      "frames": [
+        "/static/media/exercises/kettlebell_swings_frame_1.jpg",
+        "/static/media/exercises/kettlebell_swings_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "equipment": "kettlebells",
+      "steps": [],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of One-Arm Kettlebell Swings"
+    },
+    "lat_pulldown": {
+      "anim": "/static/media/exercises/lat_pulldown.webp",
+      "gif": "/static/media/exercises/lat_pulldown.gif",
+      "poster": "/static/media/exercises/lat_pulldown.jpg",
+      "frames": [
+        "/static/media/exercises/lat_pulldown_frame_1.jpg",
+        "/static/media/exercises/lat_pulldown_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "lats"
+      ],
+      "equipment": "cable",
+      "steps": [
+        "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+        "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.",
+        "After a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Wide-Grip Lat Pulldown"
+    },
+    "lateral_raises": {
+      "anim": "/static/media/exercises/lateral_raises.webp",
+      "gif": "/static/media/exercises/lateral_raises.gif",
+      "poster": "/static/media/exercises/lateral_raises.jpg",
+      "frames": [
+        "/static/media/exercises/lateral_raises_frame_1.jpg",
+        "/static/media/exercises/lateral_raises_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.",
+        "While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.",
+        "Lower the dumbbells back down slowly to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Side Lateral Raise"
+    },
+    "leg_press": {
+      "anim": "/static/media/exercises/leg_press.webp",
+      "gif": "/static/media/exercises/leg_press.gif",
+      "poster": "/static/media/exercises/leg_press.jpg",
+      "frames": [
+        "/static/media/exercises/leg_press_frame_1.jpg",
+        "/static/media/exercises/leg_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a medium (shoulder width) foot stance. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances described in the foot positioning section).",
+        "Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you. Tip: Make sure that you do not lock your knees. Your torso and the legs should make a perfect 90-degree angle. This will be your starting position.",
+        "As you inhale, slowly lower the platform until your upper and lower legs make a 90-degree angle.",
+        "Pushing mainly with the heels of your feet and using the quadriceps go back to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions and ensure to lock the safety pins properly once you are done. You do not want that platform falling on you fully loaded."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Leg Press"
+    },
+    "leg_raises": {
+      "anim": "/static/media/exercises/leg_raises.webp",
+      "gif": "/static/media/exercises/leg_raises.gif",
+      "poster": "/static/media/exercises/leg_raises.jpg",
+      "frames": [
+        "/static/media/exercises/leg_raises_frame_1.jpg",
+        "/static/media/exercises/leg_raises_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Hang from a chin-up bar with both arms extended at arms length in top of you using either a wide grip or a medium grip. The legs should be straight down with the pelvis rolled slightly backwards. This will be your starting position.",
+        "Raise your legs until the torso makes a 90-degree angle with the legs. Exhale as you perform this movement and hold the contraction for a second or so.",
+        "Go back slowly to the starting position as you breathe in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Hanging Leg Raise"
+    },
+    "light_dumbbell_shoulder_press": {
+      "anim": "/static/media/exercises/light_dumbbell_shoulder_press.webp",
+      "gif": "/static/media/exercises/light_dumbbell_shoulder_press.gif",
+      "poster": "/static/media/exercises/light_dumbbell_shoulder_press.jpg",
+      "frames": [
+        "/static/media/exercises/light_dumbbell_shoulder_press_frame_1.jpg",
+        "/static/media/exercises/light_dumbbell_shoulder_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.",
+        "Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.",
+        "Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.",
+        "Now, exhale and push the dumbbells upward until they touch at the top.",
+        "Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Dumbbell Shoulder Press"
+    },
+    "light_walk": {
+      "anim": "/static/media/exercises/light_walk.webp",
+      "gif": "/static/media/exercises/light_walk.gif",
+      "poster": "/static/media/exercises/light_walk.jpg",
+      "frames": [
+        "/static/media/exercises/light_walk_frame_1.jpg",
+        "/static/media/exercises/light_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "mountain_climbers": {
+      "anim": "/static/media/exercises/mountain_climbers.webp",
+      "gif": "/static/media/exercises/mountain_climbers.gif",
+      "poster": "/static/media/exercises/mountain_climbers.jpg",
+      "frames": [
+        "/static/media/exercises/mountain_climbers_frame_1.jpg",
+        "/static/media/exercises/mountain_climbers_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "",
+      "steps": [
+        "Begin in a pushup position, with your weight supported by your hands and toes. Flexing the knee and hip, bring one leg until the knee is approximately under the hip. This will be your starting position.",
+        "Explosively reverse the positions of your legs, extending the bent leg until the leg is straight and supported by the toe, and bringing the other foot up with the hip and knee flexed. Repeat in an alternating fashion for 20-30 seconds."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Mountain Climbers"
+    },
+    "outdoor_brisk_walk_or_cycling": {
+      "anim": "/static/media/exercises/outdoor_brisk_walk_or_cycling.webp",
+      "gif": "/static/media/exercises/outdoor_brisk_walk_or_cycling.gif",
+      "poster": "/static/media/exercises/outdoor_brisk_walk_or_cycling.jpg",
+      "frames": [
+        "/static/media/exercises/outdoor_brisk_walk_or_cycling_frame_1.jpg",
+        "/static/media/exercises/outdoor_brisk_walk_or_cycling_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "other",
+      "steps": [
+        "To begin, seat yourself on the bike and adjust the seat to your height."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bicycling"
+    },
+    "overhead_dumbbell_press": {
+      "anim": "/static/media/exercises/overhead_dumbbell_press.webp",
+      "gif": "/static/media/exercises/overhead_dumbbell_press.gif",
+      "poster": "/static/media/exercises/overhead_dumbbell_press.jpg",
+      "frames": [
+        "/static/media/exercises/overhead_dumbbell_press_frame_1.jpg",
+        "/static/media/exercises/overhead_dumbbell_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Grab a couple of dumbbells and sit on a military press bench or a utility bench that has a back support on it as you place the dumbbells upright on top of your thighs.",
+        "Clean the dumbbells up one at a time by using your thighs to bring the dumbbells up to shoulder height at each side.",
+        "Rotate the wrists so that the palms of your hands are facing forward. This is your starting position.",
+        "As you exhale, push the dumbbells up until they touch at the top.",
+        "After a second pause, slowly come down back to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Dumbbell Press"
+    },
+    "overhead_press": {
+      "anim": "/static/media/exercises/overhead_press.webp",
+      "gif": "/static/media/exercises/overhead_press.gif",
+      "poster": "/static/media/exercises/overhead_press.jpg",
+      "frames": [
+        "/static/media/exercises/overhead_press_frame_1.jpg",
+        "/static/media/exercises/overhead_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Sit on a bench with back support in a squat rack. Position a barbell at a height that is just above your head. Grab the barbell with a pronated grip (palms facing forward).",
+        "Once you pick up the barbell with the correct grip width, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
+        "Lower the bar down to the shoulders slowly as you inhale.",
+        "Lift the bar back up to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Barbell Shoulder Press"
+    },
+    "overhead_triceps": {
+      "anim": "/static/media/exercises/overhead_triceps.webp",
+      "gif": "/static/media/exercises/overhead_triceps.gif",
+      "poster": "/static/media/exercises/overhead_triceps.jpg",
+      "frames": [
+        "/static/media/exercises/overhead_triceps_frame_1.jpg",
+        "/static/media/exercises/overhead_triceps_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Sit upright on the floor with your partner behind you. Raise one arm straight up, and flex the elbow, attempting to touch your hand to your back. Your partner should hold your elbow and wrist. This will be your starting position.",
+        "Attempt to extend the arm straight into the air as your partner prevents you from doing actually doing so.",
+        "After 10-20 seconds, relax the arm and allow your partner to further stretch the tricep by applying gentle pressure to the wrist. Hold for 10-20 seconds, and then switch sides."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Overhead Triceps"
+    },
+    "plank": {
+      "anim": "/static/media/exercises/plank.webp",
+      "gif": "/static/media/exercises/plank.gif",
+      "poster": "/static/media/exercises/plank.jpg",
+      "frames": [
+        "/static/media/exercises/plank_frame_1.jpg",
+        "/static/media/exercises/plank_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
+        "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Plank"
+    },
+    "pull_ups_assisted": {
+      "anim": "/static/media/exercises/pull_ups_assisted.webp",
+      "gif": "/static/media/exercises/pull_ups_assisted.gif",
+      "poster": "/static/media/exercises/pull_ups_assisted.jpg",
+      "frames": [
+        "/static/media/exercises/pull_ups_assisted_frame_1.jpg",
+        "/static/media/exercises/pull_ups_assisted_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "lats"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+        "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Pullups"
+    },
+    "pull_ups_or_lat_pulldowns": {
+      "anim": "/static/media/exercises/pull_ups_or_lat_pulldowns.webp",
+      "gif": "/static/media/exercises/pull_ups_or_lat_pulldowns.gif",
+      "poster": "/static/media/exercises/pull_ups_or_lat_pulldowns.jpg",
+      "frames": [
+        "/static/media/exercises/pull_ups_or_lat_pulldowns_frame_1.jpg",
+        "/static/media/exercises/pull_ups_or_lat_pulldowns_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "lats"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+        "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Pullups"
+    },
+    "push_ups": {
+      "anim": "/static/media/exercises/push_ups.webp",
+      "gif": "/static/media/exercises/push_ups.gif",
+      "poster": "/static/media/exercises/push_ups.jpg",
+      "frames": [
+        "/static/media/exercises/push_ups_frame_1.jpg",
+        "/static/media/exercises/push_ups_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.",
+        "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
+        "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
+        "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Pushups"
+    },
+    "recreational_sport_or_brisk_outdoor_walk": {
+      "anim": "/static/media/exercises/recreational_sport_or_brisk_outdoor_walk.webp",
+      "gif": "/static/media/exercises/recreational_sport_or_brisk_outdoor_walk.gif",
+      "poster": "/static/media/exercises/recreational_sport_or_brisk_outdoor_walk.jpg",
+      "frames": [
+        "/static/media/exercises/recreational_sport_or_brisk_outdoor_walk_frame_1.jpg",
+        "/static/media/exercises/recreational_sport_or_brisk_outdoor_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "romanian_deadlifts": {
+      "anim": "/static/media/exercises/romanian_deadlifts.webp",
+      "gif": "/static/media/exercises/romanian_deadlifts.gif",
+      "poster": "/static/media/exercises/romanian_deadlifts.jpg",
+      "frames": [
+        "/static/media/exercises/romanian_deadlifts_frame_1.jpg",
+        "/static/media/exercises/romanian_deadlifts_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Put a barbell in front of you on the ground and grab it using a pronated (palms facing down) grip that a little wider than shoulder width. Tip: Depending on the weight used, you may need wrist wraps to perform the exercise and also a raised platform in order to allow for better range of motion.",
+        "Bend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.",
+        "Keeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control.",
+        "Once you are standing completely straight up, lower the bar by pushing the hips back, only slightly bending the knees, unlike when squatting. Tip: Take a deep breath at the start of the movement and keep your chest up. Hold your breath as you lower and exhale as you complete the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Romanian Deadlift"
+    },
+    "russian_twists": {
+      "anim": "/static/media/exercises/russian_twists.webp",
+      "gif": "/static/media/exercises/russian_twists.gif",
+      "poster": "/static/media/exercises/russian_twists.jpg",
+      "frames": [
+        "/static/media/exercises/russian_twists_frame_1.jpg",
+        "/static/media/exercises/russian_twists_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "Lie down on the floor placing your feet either under something that will not move or by having a partner hold them. Your legs should be bent at the knees.",
+        "Elevate your upper body so that it creates an imaginary V-shape with your thighs. Your arms should be fully extended in front of you perpendicular to your torso and with the hands clasped. This is the starting position.",
+        "Twist your torso to the right side until your arms are parallel with the floor while breathing out.",
+        "Hold the contraction for a second and move back to the starting position while breathing out. Now move to the opposite side performing the same techniques you applied to the right side.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Russian Twist"
+    },
+    "seated_cable_dumbbell_rows": {
+      "anim": "/static/media/exercises/seated_cable_dumbbell_rows.webp",
+      "gif": "/static/media/exercises/seated_cable_dumbbell_rows.gif",
+      "poster": "/static/media/exercises/seated_cable_dumbbell_rows.jpg",
+      "frames": [
+        "/static/media/exercises/seated_cable_dumbbell_rows_frame_1.jpg",
+        "/static/media/exercises/seated_cable_dumbbell_rows_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "equipment": "cable",
+      "steps": [
+        "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+        "Lean over as you keep the natural alignment of your back and grab the V-bar handles.",
+        "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.",
+        "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Cable Rows"
+    },
+    "seated_calf_raises": {
+      "anim": "/static/media/exercises/seated_calf_raises.webp",
+      "gif": "/static/media/exercises/seated_calf_raises.gif",
+      "poster": "/static/media/exercises/seated_calf_raises.jpg",
+      "frames": [
+        "/static/media/exercises/seated_calf_raises_frame_1.jpg",
+        "/static/media/exercises/seated_calf_raises_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "calves"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "Sit on the machine and place your toes on the lower portion of the platform provided with the heels extending off. Choose the toe positioning of your choice (forward, in, or out) as per the beginning of this chapter.",
+        "Place your lower thighs under the lever pad, which will need to be adjusted according to the height of your thighs. Now place your hands on top of the lever pad in order to prevent it from slipping forward.",
+        "Lift the lever slightly by pushing your heels up and release the safety bar. This will be your starting position.",
+        "Slowly lower your heels by bending at the ankles until the calves are fully stretched. Inhale as you perform this movement.",
+        "Raise the heels by extending the ankles as high as possible as you contract the calves and breathe out. Hold the top contraction for a second.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Calf Raise"
+    },
+    "seated_dumbbell_curls": {
+      "anim": "/static/media/exercises/seated_dumbbell_curls.webp",
+      "gif": "/static/media/exercises/seated_dumbbell_curls.gif",
+      "poster": "/static/media/exercises/seated_dumbbell_curls.jpg",
+      "frames": [
+        "/static/media/exercises/seated_dumbbell_curls_frame_1.jpg",
+        "/static/media/exercises/seated_dumbbell_curls_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "biceps"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Sit on a flat bench with a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
+        "Rotate the palms of the hands so that they are facing your torso. This will be your starting position.",
+        "While holding the upper arm stationary, curl the weights and start twisting the wrists once the dumbbells pass your thighs so that the palms of your hands face forward at the end of the movement. Make sure that you contract the biceps as you breathe out and make sure that only the forearms move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second as you squeeze the biceps.",
+        "Slowly begin to bring the dumbbells back to the starting position as your breathe in and as you rotate the wrists back to a neutral grip.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Dumbbell Curl"
+    },
+    "seated_leg_extensions": {
+      "anim": "/static/media/exercises/seated_leg_extensions.webp",
+      "gif": "/static/media/exercises/seated_leg_extensions.gif",
+      "poster": "/static/media/exercises/seated_leg_extensions.jpg",
+      "frames": [
+        "/static/media/exercises/seated_leg_extensions_frame_1.jpg",
+        "/static/media/exercises/seated_leg_extensions_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "For this exercise you will need to use a leg extension machine. First choose your weight and sit on the machine with your legs under the pad (feet pointed forward) and the hands holding the side bars. This will be your starting position. Tip: You will need to adjust the pad so that it falls on top of your lower leg (just above your feet). Also, make sure that your legs form a 90-degree angle between the lower and upper leg. If the angle is less than 90-degrees then that means the knee is over the toes which in turn creates undue stress at the knee joint. If the machine is designed that way, either look for another machine or just make sure that when you start executing the exercise you stop going down once you hit the 90-degree angle.",
+        "Using your quadriceps, extend your legs to the maximum as you exhale. Ensure that the rest of the body remains stationary on the seat. Pause a second on the contracted position.",
+        "Slowly lower the weight back to the original position as you inhale, ensuring that you do not go past the 90-degree angle limit.",
+        "Repeat for the recommended amount of times."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Leg Extensions"
+    },
+    "seated_row": {
+      "anim": "/static/media/exercises/seated_row.webp",
+      "gif": "/static/media/exercises/seated_row.gif",
+      "poster": "/static/media/exercises/seated_row.jpg",
+      "frames": [
+        "/static/media/exercises/seated_row_frame_1.jpg",
+        "/static/media/exercises/seated_row_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "equipment": "cable",
+      "steps": [
+        "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+        "Lean over as you keep the natural alignment of your back and grab the V-bar handles.",
+        "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.",
+        "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Cable Rows"
+    },
+    "seated_shoulder_press": {
+      "anim": "/static/media/exercises/seated_shoulder_press.webp",
+      "gif": "/static/media/exercises/seated_shoulder_press.gif",
+      "poster": "/static/media/exercises/seated_shoulder_press.jpg",
+      "frames": [
+        "/static/media/exercises/seated_shoulder_press_frame_1.jpg",
+        "/static/media/exercises/seated_shoulder_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "dumbbell",
+      "steps": [
+        "Grab a couple of dumbbells and sit on a military press bench or a utility bench that has a back support on it as you place the dumbbells upright on top of your thighs.",
+        "Clean the dumbbells up one at a time by using your thighs to bring the dumbbells up to shoulder height at each side.",
+        "Rotate the wrists so that the palms of your hands are facing forward. This is your starting position.",
+        "As you exhale, push the dumbbells up until they touch at the top.",
+        "After a second pause, slowly come down back to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Dumbbell Press"
+    },
+    "seated_torso_twists": {
+      "anim": "/static/media/exercises/seated_torso_twists.webp",
+      "gif": "/static/media/exercises/seated_torso_twists.gif",
+      "poster": "/static/media/exercises/seated_torso_twists.jpg",
+      "frames": [
+        "/static/media/exercises/seated_torso_twists_frame_1.jpg",
+        "/static/media/exercises/seated_torso_twists_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Start out by sitting at the end of a flat bench with a barbell placed on top of your thighs. Your feet should be shoulder width apart from each other.",
+        "Grip the bar with your palms facing down and make sure your hands are wider than shoulder width apart from each other. Begin to lift the barbell up over your head until your arms are fully extended.",
+        "Now lower the barbell behind your head until it is resting along the base of your neck. This is the starting position.",
+        "While keeping your feet and head stationary, move your waist from side to side so that your oblique muscles feel the contraction. Only move from side to side as far as your waist will allow you to go. Stretching or moving too far can cause an injury to occur. Tip: Use a slow and controlled motion.",
+        "Remember to breathe out while twisting your body to the side and in when moving back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Seated Barbell Twist"
+    },
+    "shoulder_mobility": {
+      "anim": "/static/media/exercises/shoulder_mobility.webp",
+      "gif": "/static/media/exercises/shoulder_mobility.gif",
+      "poster": "/static/media/exercises/shoulder_mobility.jpg",
+      "frames": [
+        "/static/media/exercises/shoulder_mobility_frame_1.jpg",
+        "/static/media/exercises/shoulder_mobility_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "",
+      "steps": [
+        "With shoulders relaxed and arms resting loosely at your sides (or in your lap if you're seated), gently roll your shoulders forward, up, back, and down.",
+        "Reverse direction. You can do this exercise alternating shoulders or both at the same time."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Shoulder Circles"
+    },
+    "shoulder_press": {
+      "anim": "/static/media/exercises/shoulder_press.webp",
+      "gif": "/static/media/exercises/shoulder_press.gif",
+      "poster": "/static/media/exercises/shoulder_press.jpg",
+      "frames": [
+        "/static/media/exercises/shoulder_press_frame_1.jpg",
+        "/static/media/exercises/shoulder_press_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "Sit on a bench with back support in a squat rack. Position a barbell at a height that is just above your head. Grab the barbell with a pronated grip (palms facing forward).",
+        "Once you pick up the barbell with the correct grip width, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
+        "Lower the bar down to the shoulders slowly as you inhale.",
+        "Lift the bar back up to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Barbell Shoulder Press"
+    },
+    "side_plank": {
+      "anim": "/static/media/exercises/side_plank.webp",
+      "gif": "/static/media/exercises/side_plank.gif",
+      "poster": "/static/media/exercises/side_plank.jpg",
+      "frames": [
+        "/static/media/exercises/side_plank_frame_1.jpg",
+        "/static/media/exercises/side_plank_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "equipment": "body only",
+      "steps": [],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Side Bridge"
+    },
+    "squats": {
+      "anim": "/static/media/exercises/squats.webp",
+      "gif": "/static/media/exercises/squats.gif",
+      "poster": "/static/media/exercises/squats.jpg",
+      "frames": [
+        "/static/media/exercises/squats_frame_1.jpg",
+        "/static/media/exercises/squats_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "barbell",
+      "steps": [
+        "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack to just below shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+        "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+        "Step away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section).",
+        "Begin to slowly lower the bar by bending the knees and hips as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees. Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+        "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Barbell Squat"
+    },
+    "standing_calf_raises": {
+      "anim": "/static/media/exercises/standing_calf_raises.webp",
+      "gif": "/static/media/exercises/standing_calf_raises.gif",
+      "poster": "/static/media/exercises/standing_calf_raises.jpg",
+      "frames": [
+        "/static/media/exercises/standing_calf_raises_frame_1.jpg",
+        "/static/media/exercises/standing_calf_raises_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "calves"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "Adjust the padded lever of the calf raise machine to fit your height.",
+        "Place your shoulders under the pads provided and position your toes facing forward (or using any of the two other positions described at the beginning of the chapter). The balls of your feet should be secured on top of the calf block with the heels extending off it. Push the lever up by extending your hips and knees until your torso is standing erect. The knees should be kept with a slight bend; never locked. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.",
+        "Raise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down.",
+        "Go back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Standing Calf Raises"
+    },
+    "stationary_bike_or_brisk_walk": {
+      "anim": "/static/media/exercises/stationary_bike_or_brisk_walk.webp",
+      "gif": "/static/media/exercises/stationary_bike_or_brisk_walk.gif",
+      "poster": "/static/media/exercises/stationary_bike_or_brisk_walk.jpg",
+      "frames": [
+        "/static/media/exercises/stationary_bike_or_brisk_walk_frame_1.jpg",
+        "/static/media/exercises/stationary_bike_or_brisk_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, seat yourself on the bike and adjust the seat to your height.",
+        "Select the desired option from the menu. You may have to start pedaling to turn it on. You can use the manual setting, or you can select a program to use. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. The level of resistance can be changed throughout the workout. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bicycling, Stationary"
+    },
+    "steady_state_brisk_walk_or_jog": {
+      "anim": "/static/media/exercises/steady_state_brisk_walk_or_jog.webp",
+      "gif": "/static/media/exercises/steady_state_brisk_walk_or_jog.gif",
+      "poster": "/static/media/exercises/steady_state_brisk_walk_or_jog.jpg",
+      "frames": [
+        "/static/media/exercises/steady_state_brisk_walk_or_jog_frame_1.jpg",
+        "/static/media/exercises/steady_state_brisk_walk_or_jog_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "",
+      "steps": [
+        "Running or hiking on trails will get the blood pumping and heart beating almost immediately. Make sure you have good shoes. While you use the muscles in your calves and buttocks to pull yourself up a hill, the knees, joints and ankles absorb the bulk of the pounding coming back down. Take smaller steps as you walk downhill, keep your knees bent to reduce the impact and slow down to avoid falling.",
+        "A 150 lb person can burn over 200 calories for 30 minutes walking uphill, compared to 175 on a flat surface. If running the trail, a 150 lb person can burn well over 500 calories in 30 minutes."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Trail Running/Walking"
+    },
+    "tricep_dips": {
+      "anim": "/static/media/exercises/tricep_dips.webp",
+      "gif": "/static/media/exercises/tricep_dips.gif",
+      "poster": "/static/media/exercises/tricep_dips.jpg",
+      "frames": [
+        "/static/media/exercises/tricep_dips_frame_1.jpg",
+        "/static/media/exercises/tricep_dips_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "equipment": "body only",
+      "steps": [
+        "To get into the starting position, hold your body at arm's length with your arms nearly locked above the bars.",
+        "Now, inhale and slowly lower yourself downward. Your torso should remain upright and your elbows should stay close to your body. This helps to better focus on tricep involvement. Lower yourself until there is a 90 degree angle formed between the upper arm and forearm.",
+        "Then, exhale and push your torso back up using your triceps to bring your body back to the starting position.",
+        "Repeat the movement for the prescribed amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Dips - Triceps Version"
+    },
+    "tricep_pushdowns": {
+      "anim": "/static/media/exercises/tricep_pushdowns.webp",
+      "gif": "/static/media/exercises/tricep_pushdowns.gif",
+      "poster": "/static/media/exercises/tricep_pushdowns.jpg",
+      "frames": [
+        "/static/media/exercises/tricep_pushdowns_frame_1.jpg",
+        "/static/media/exercises/tricep_pushdowns_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "equipment": "cable",
+      "steps": [
+        "Attach a straight or angled bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.",
+        "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. This is your starting position.",
+        "Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.",
+        "After a second hold at the contracted position, bring the bar slowly up to the starting point. Breathe in as you perform this step.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Triceps Pushdown"
+    },
+    "tricep_rope_pushdowns": {
+      "anim": "/static/media/exercises/tricep_rope_pushdowns.webp",
+      "gif": "/static/media/exercises/tricep_rope_pushdowns.gif",
+      "poster": "/static/media/exercises/tricep_rope_pushdowns.jpg",
+      "frames": [
+        "/static/media/exercises/tricep_rope_pushdowns_frame_1.jpg",
+        "/static/media/exercises/tricep_rope_pushdowns_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "equipment": "cable",
+      "steps": [
+        "Attach a straight or angled bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.",
+        "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. This is your starting position.",
+        "Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.",
+        "After a second hold at the contracted position, bring the bar slowly up to the starting point. Breathe in as you perform this step.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Triceps Pushdown"
+    },
+    "upper_back_stretches": {
+      "anim": "/static/media/exercises/upper_back_stretches.webp",
+      "gif": "/static/media/exercises/upper_back_stretches.gif",
+      "poster": "/static/media/exercises/upper_back_stretches.jpg",
+      "frames": [
+        "/static/media/exercises/upper_back_stretches_frame_1.jpg",
+        "/static/media/exercises/upper_back_stretches_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "middle back"
+      ],
+      "equipment": "",
+      "steps": [
+        "Clasp fingers together with your thumbs pointing down, round your shoulders as you reach your hands forward."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Upper Back Stretch"
+    },
+    "walk": {
+      "anim": "/static/media/exercises/walk.webp",
+      "gif": "/static/media/exercises/walk.gif",
+      "poster": "/static/media/exercises/walk.jpg",
+      "frames": [
+        "/static/media/exercises/walk_frame_1.jpg",
+        "/static/media/exercises/walk_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "machine",
+      "steps": [
+        "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+        "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Walking, Treadmill"
+    },
+    "gentle_stretching_or_an_easy_walk": {
+      "anim": "/static/media/exercises/comfortable_walk.webp",
+      "gif": "/static/media/exercises/comfortable_walk.gif",
+      "poster": "/static/media/exercises/comfortable_walk.jpg",
+      "frames": [
+        "/static/media/exercises/comfortable_walk_frame_1.jpg",
+        "/static/media/exercises/comfortable_walk_frame_2.jpg"
+      ],
+      "primary_muscles": [],
+      "equipment": "",
+      "steps": [],
+      "source": "free-exercise-db",
+      "alt": "A person walking on a treadmill"
+    },
+    "walking_lunges": {
+      "anim": "/static/media/exercises/walking_lunges.webp",
+      "gif": "/static/media/exercises/walking_lunges.gif",
+      "poster": "/static/media/exercises/walking_lunges.jpg",
+      "frames": [
+        "/static/media/exercises/walking_lunges_frame_1.jpg",
+        "/static/media/exercises/walking_lunges_frame_2.jpg"
+      ],
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "equipment": "",
+      "steps": [
+        "Begin standing with your feet shoulder width apart and your hands on your hips.",
+        "Step forward with one leg, flexing the knees to drop your hips. Descend until your rear knee nearly touches the ground. Your posture should remain upright, and your front knee should stay above the front foot.",
+        "Drive through the heel of your lead foot and extend both knees to raise yourself back up.",
+        "Step forward with your rear foot, repeating the lunge on the opposite leg."
+      ],
+      "source": "free-exercise-db",
+      "alt": "Two-frame demonstration of Bodyweight Walking Lunge"
+    }
+  }
+}

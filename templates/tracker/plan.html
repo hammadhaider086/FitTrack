@@ -1,0 +1,457 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if request.resolver_match.url_name == 'plan' %}My Plan{% elif active_section == 'workout' %}Workout{% else %}Diet{% endif %} – FitTrack{% endblock %}
+
+{% block content %}
+{% if not plan %}
+    <section class="card empty-state plan-empty-state">
+        <p class="section-kicker">YOUR PERSONAL PLAN</p>
+        <h1>Your plan is almost ready</h1>
+        <p class="muted">{{ plan_message }}</p>
+        <div class="button-row button-row-center">
+            <a href="{% url 'bmi' %}" class="btn btn-primary">Check my BMI</a>
+            <a href="{% url 'goal' %}" class="btn btn-outline">{% if profile.fitness_goal %}Update preferences{% else %}Choose my goal{% endif %}</a>
+        </div>
+    </section>
+{% elif request.resolver_match.url_name == 'plan' %}
+    <div class="my-plan-overview diet-screen"
+         data-meal-media-url="{% static 'data/meal_media.json' %}"
+         data-exercise-media-url="{% static 'data/exercise_media.json' %}">
+        <header class="my-plan-header">
+            <div>
+                <p class="my-plan-eyebrow">YOUR PERSONAL PLAN</p>
+                <h1>My Plan</h1>
+                <p>{{ plan.get_goal_display }} plan · A clear view of today's meals and movement.</p>
+            </div>
+            <div class="my-plan-header-actions">
+                <a class="my-plan-primary-action" href="{% url 'diet' %}">Open diet plan</a>
+                <a class="my-plan-secondary-action" href="{% url 'workout' %}">Open workout</a>
+            </div>
+        </header>
+
+        <section class="my-plan-summary" aria-label="Plan summary">
+            <div><span>Goal</span><strong>{{ plan.get_goal_display }}</strong></div>
+            <div><span>Daily calorie target</span><strong>{{ plan.daily_calories }} kcal</strong></div>
+            <div><span>Workout days</span><strong>{{ profile.workout_days_per_week|default:"—" }} / week</strong></div>
+        </section>
+
+        <div class="my-plan-content-grid">
+            <section class="my-plan-panel my-plan-meals" aria-labelledby="my-plan-meals-title">
+                <header class="my-plan-panel-heading">
+                    <div>
+                        <p class="my-plan-panel-kicker">{{ selected_date|date:"l, F j" }}</p>
+                        <h2 id="my-plan-meals-title">Meals</h2>
+                    </div>
+                    <a href="{% url 'diet' %}">View all options</a>
+                </header>
+                <p class="my-plan-panel-summary">
+                    {{ selected_meal_calories }} kcal estimated · {{ meals_eaten }} / 4 meals chosen
+                </p>
+                <div class="my-plan-meal-list">
+                    {% for group in selected_meal_day.groups %}
+                        {% with option=group.selected_option|default:group.preview_option %}
+                            {% if option %}
+                                <article class="my-plan-meal-item" data-meal-photo data-meal-name="{{ option.title }}">
+                                    <span class="my-plan-meal-thumb">
+                                        <img data-meal-image alt="" loading="lazy" hidden>
+                                        <span data-meal-placeholder aria-hidden="true">
+                                            <svg class="nav-icon"><use href="#icon-utensils"></use></svg>
+                                        </span>
+                                    </span>
+                                    <div>
+                                        <span class="my-plan-meal-type">{{ group.title }} · {% if group.selected_option %}Chosen{% else %}Suggested{% endif %}</span>
+                                        <strong>{{ option.title }}</strong>
+                                        <small>{% if option.calories %}{{ option.calories }} kcal estimated{% else %}Calories to be estimated{% endif %}</small>
+                                    </div>
+                                </article>
+                            {% endif %}
+                        {% endwith %}
+                    {% endfor %}
+                </div>
+                <div class="my-plan-meal-progress" role="progressbar"
+                     aria-label="Estimated meal calories toward daily target"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ meal_calorie_percent }}">
+                    <span style="width: {{ meal_calorie_percent }}%"></span>
+                </div>
+                <p class="my-plan-calorie-note">Calories are estimates.</p>
+            </section>
+
+            <section class="my-plan-panel my-plan-workout" aria-labelledby="my-plan-workout-title">
+                <header class="my-plan-panel-heading">
+                    <div>
+                        <p class="my-plan-panel-kicker">{{ selected_date|date:"l, F j" }}</p>
+                        <h2 id="my-plan-workout-title">{% if selected_workout.is_recovery %}Recovery{% else %}Workout{% endif %}</h2>
+                    </div>
+                    <a href="{% if selected_workout.is_recovery %}{% url 'recovery' %}{% else %}{% url 'workout' %}{% endif %}">
+                        {% if selected_workout.is_recovery %}Recovery guide{% else %}View workout{% endif %}
+                    </a>
+                </header>
+                {% if selected_workout.is_recovery %}
+                    <div class="my-plan-recovery">
+                        <span class="my-plan-recovery-icon" aria-hidden="true">
+                            <svg class="nav-icon"><use href="#icon-leaf"></use></svg>
+                        </span>
+                        <div>
+                            <strong>A day to recharge</strong>
+                            <p>Rest is part of progress. Choose gentle movement or take time to relax.</p>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="my-plan-workout-description">{{ selected_workout.details }}</p>
+                    <p class="my-plan-workout-progress">{{ selected_workout.completed_count }} of {{ selected_workout.exercise_count }} exercises complete</p>
+                    <div class="my-plan-workout-track" role="progressbar"
+                         aria-label="Workout completion"
+                         aria-valuemin="0" aria-valuemax="100"
+                         aria-valuenow="{{ selected_workout.completion_percent }}">
+                        <span style="width: {{ selected_workout.completion_percent }}%"></span>
+                    </div>
+                    <ul class="my-plan-exercise-list">
+                        {% for exercise in selected_workout.exercises|slice:":4" %}
+                            <li class="{% if exercise.checked %}is-complete{% endif %}">
+                                <span class="my-plan-exercise-thumb" data-plan-exercise-thumb data-exercise-name="{{ exercise.display_name }}">
+                                    <img alt="" loading="lazy" hidden>
+                                    <svg class="nav-icon" data-plan-exercise-placeholder aria-hidden="true"><use href="#icon-dumbbell"></use></svg>
+                                </span>
+                                <span>{{ exercise.display_name }}</span>
+                                <span class="my-plan-exercise-state" aria-label="{% if exercise.checked %}Complete{% else %}Not complete{% endif %}">
+                                    {% if exercise.checked %}✓{% else %}○{% endif %}
+                                </span>
+                            </li>
+                        {% empty %}
+                            <li class="my-plan-empty-exercises">No exercises are scheduled for this day.</li>
+                        {% endfor %}
+                    </ul>
+                    <p class="my-plan-week-progress">{{ weekly_percent }}% of planned exercise items this week complete</p>
+                {% endif %}
+            </section>
+        </div>
+        <p class="meal-attribution">Meal photos: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>; community photo terms are listed below.</p>
+    </div>
+{% elif active_section == 'workout' %}
+    <div class="workout-screen" data-week-switcher
+         data-exercise-media-url="{% static 'data/exercise_media.json' %}"
+         data-exercise-videos-url="{% static 'data/exercise_videos.json' %}"
+         data-week-done="{{ weekly_completed }}" data-week-total="{{ weekly_planned }}">
+        <header class="workout-page-header">
+            <div class="workout-page-heading">
+                <p class="workout-eyebrow">YOUR TRAINING WEEK</p>
+                <h1>Workout</h1>
+                <p class="workout-header-note">{{ plan.get_goal_display }} plan · build strength at your pace.</p>
+            </div>
+            <div class="workout-header-actions">
+                <a href="{% url 'recovery' %}" class="workout-header-action">Recovery guide</a>
+                <div class="weekly-ring" data-weekly-ring role="img" aria-label="Weekly workout completion: {{ weekly_percent }} percent">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="ring-track" cx="50" cy="50" r="43" pathLength="100"></circle>
+                        <circle class="ring-value" cx="50" cy="50" r="43" pathLength="100"
+                                stroke-dasharray="100" stroke-dashoffset="{{ weekly_ring_offset }}"></circle>
+                    </svg>
+                    <span><strong>{{ weekly_percent }}%</strong><small>week</small></span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="week-strip" aria-label="Choose a workout day">
+            {% for day in days %}
+                <a class="week-day {% if day.date_key == selected_day_key %}is-selected{% endif %} {% if day.is_recovery %}is-recovery{% endif %} {% if day.is_today %}is-today{% endif %} {% if day.exercise_count and day.completed_count == day.exercise_count %}is-done{% endif %}"
+                   href="?day={{ day.date_key }}" data-day-link="{{ day.date_key }}"
+                   aria-label="{{ day.label }} {{ day.date|date:'F j' }}{% if day.is_recovery %}, recovery day{% else %}, workout day{% endif %}"
+                   {% if day.is_today %}aria-current="date"{% endif %}>
+                    <span class="week-day-name">{{ day.short_label }}</span>
+                    <strong>{{ day.date|date:"j" }}</strong>
+                    <small>{% if day.is_recovery %}Recovery{% elif day.exercise_count and day.completed_count == day.exercise_count %}Done{% else %}Workout{% endif %}</small>
+                    <span class="week-day-state" aria-hidden="true">
+                        {% if day.is_recovery %}
+                            <svg class="nav-icon"><use href="#icon-sun-moon"></use></svg>
+                        {% elif day.exercise_count and day.completed_count == day.exercise_count %}
+                            ✓
+                        {% else %}
+                            <i></i>
+                        {% endif %}
+                    </span>
+                </a>
+            {% endfor %}
+        </nav>
+
+        <div class="workout-day-panels">
+            {% for day in days %}
+                <section class="workout-day-panel {% if day.is_recovery %}is-recovery-day{% else %}is-workout-day{% endif %} {% if day.date_key != selected_day_key %}is-hidden{% endif %}"
+                         id="day-{{ day.label|lower }}" data-day-panel="{{ day.date_key }}"
+                         data-workout-details="{{ day.details }}"
+                         data-day-done="{{ day.completed_count }}" data-day-total="{{ day.exercise_count }}"
+                         aria-label="{{ day.label }} workout for {{ day.date|date:'F j' }}"
+                         {% if day.date_key != selected_day_key %}aria-hidden="true"{% endif %}>
+                    {% if day.is_recovery %}
+                        <article class="recovery-experience recovery-card">
+                            <div class="recovery-copy">
+                                <span class="recovery-icon-badge" aria-hidden="true">
+                                    <svg class="nav-icon"><use href="#icon-sun-moon"></use></svg>
+                                </span>
+                                <p class="recovery-eyebrow">REST &amp; RESET</p>
+                                <h2>{{ day.label }} is for recovery</h2>
+                                <p class="recovery-quote" data-recovery-quote>Rest is part of progress.</p>
+                                <ul class="recovery-checklist">
+                                    <li><span aria-hidden="true">✓</span> 10 min light stretching</li>
+                                    <li><span aria-hidden="true">✓</span> 15 min easy walk</li>
+                                    <li><span aria-hidden="true">✓</span> Drink water</li>
+                                    <li><span aria-hidden="true">✓</span> Sleep 7–9 hours</li>
+                                </ul>
+                                <a href="{% url 'recovery' %}" class="btn recovery-action">Explore recovery</a>
+                            </div>
+                            <figure class="recovery-art" aria-label="A peaceful illustrated landscape">
+                                <img src="{% static 'img/recovery-calm.svg' %}"
+                                     alt="A quiet teal lakeside landscape beneath a soft morning sun"
+                                     loading="lazy">
+                                <figcaption>A quiet moment to pause and reset.</figcaption>
+                            </figure>
+                        </article>
+                    {% else %}
+                        <section class="workout-session-summary" aria-label="{{ day.label }} workout summary">
+                            <div class="workout-summary-top">
+                                <div>
+                                    <span class="workout-type-chip"><i aria-hidden="true"></i> Workout</span>
+                                    <p class="workout-summary-date">{{ day.date|date:"l, F j" }}</p>
+                                    <h2>{{ day.label }} session</h2>
+                                </div>
+                                <div class="workout-summary-metrics">
+                                    <div data-duration-metric>
+                                        <strong data-duration-value>—</strong>
+                                        <span data-duration-label>Duration</span>
+                                    </div>
+                                    <div><strong>{{ day.exercise_count }}</strong><span>Exercises</span></div>
+                                </div>
+                            </div>
+                            <p class="workout-summary-plan">{{ day.details }}</p>
+                            <div class="workout-progress">
+                                <div class="workout-progress-label">
+                                    <span data-day-completion-label>{{ day.completed_count }} of {{ day.exercise_count }} complete</span>
+                                    <strong data-day-completion-percent>{{ day.completion_percent }}%</strong>
+                                </div>
+                                <div class="workout-progress-track" data-day-progress role="progressbar"
+                                     aria-label="{{ day.label }} workout progress"
+                                     aria-valuemin="0" aria-valuemax="100"
+                                     aria-valuenow="{{ day.completion_percent }}">
+                                    <span style="width: {{ day.completion_percent }}%"></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="exercise-grid" aria-label="{{ day.label }} exercises">
+                            {% for exercise in day.exercises %}
+                                <article class="exercise-card {% if exercise.checked %}is-complete{% endif %}"
+                                         data-exercise-card
+                                         data-exercise-name="{{ exercise.name }}"
+                                         data-plan-text="{{ exercise.name }}">
+                                    <div class="exercise-demo" data-exercise-demo>
+                                        <div class="exercise-demo-placeholder" data-demo-placeholder>
+                                            <svg class="nav-icon" aria-hidden="true"><use href="#icon-dumbbell"></use></svg>
+                                            <span data-placeholder-label>{{ exercise.display_name|default:exercise.name }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="exercise-card-content">
+                                        <div class="exercise-card-heading">
+                                            <h3 data-exercise-title>{{ exercise.display_name|default:exercise.name }}</h3>
+                                            <span class="exercise-done-badge" {% if not exercise.checked %}hidden{% endif %}>Done</span>
+                                        </div>
+                                        <div class="exercise-chips" data-exercise-chips>
+                                            <span class="exercise-chip" data-prescription hidden></span>
+                                        </div>
+                                        <div class="exercise-card-actions">
+                                            {% if exercise.can_track %}
+                                                <form method="post" action="{% url 'exercise_done' %}" class="exercise-completion-form">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="date" value="{{ day.date|date:'Y-m-d' }}">
+                                                    <input type="hidden" name="day" value="{{ day.label }}">
+                                                    <input type="hidden" name="exercise" value="{{ exercise.name }}">
+                                                    <input type="hidden" name="completed" value="{% if exercise.checked %}0{% else %}1{% endif %}">
+                                                    <button type="submit" class="exercise-check-button"
+                                                            aria-label="{% if exercise.checked %}Mark {{ exercise.display_name }} incomplete{% else %}Mark {{ exercise.display_name }} complete{% endif %}"
+                                                            aria-pressed="{{ exercise.checked|yesno:'true,false' }}">
+                                                        <span class="exercise-checkbox-visual" aria-hidden="true">{% if exercise.checked %}✓{% endif %}</span>
+                                                        <span data-completion-label>{% if exercise.checked %}Done{% else %}Mark done{% endif %}</span>
+                                                    </button>
+                                                </form>
+                                            {% else %}
+                                                <span class="exercise-check-button is-disabled">
+                                                    <span class="exercise-checkbox-visual" aria-hidden="true">{% if exercise.checked %}✓{% endif %}</span>
+                                                    <span>{% if exercise.checked %}Completed{% else %}Upcoming{% endif %}</span>
+                                                </span>
+                                            {% endif %}
+                                            <button type="button" class="exercise-steps-button" data-open-steps data-open-exercise>
+                                                View steps
+                                            </button>
+                                            <a class="exercise-watch-video-button" data-watch-video
+                                               href="https://www.youtube.com/results?search_query={{ exercise.display_name|default:exercise.name|urlencode }}%20proper%20form%20tutorial"
+                                               target="_blank" rel="noopener noreferrer"
+                                               aria-label="Watch {{ exercise.display_name|default:exercise.name }} video in a new tab">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                                                <span>Watch video</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            {% empty %}
+                                <p class="workout-empty-state">Your plan has no exercises scheduled for this day.</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        </div>
+        <p class="exercise-attribution">Exercise images: free-exercise-db (public domain)</p>
+        <div class="workout-save-toast" data-workout-toast role="status" aria-live="polite" hidden></div>
+
+        <dialog class="exercise-steps-dialog" data-exercise-dialog aria-labelledby="exercise-dialog-title">
+            <div class="exercise-dialog-content">
+                <header class="exercise-dialog-header">
+                    <div>
+                        <p class="workout-eyebrow">MOVEMENT GUIDE</p>
+                        <h2 id="exercise-dialog-title" data-dialog-title></h2>
+                    </div>
+                    <button type="button" class="exercise-dialog-close" data-close-dialog aria-label="Close exercise steps">×</button>
+                </header>
+                <div class="exercise-dialog-demo" data-dialog-demo></div>
+                <section class="exercise-dialog-steps">
+                    <h3>Steps</h3>
+                    <ol data-dialog-steps></ol>
+                    <p data-dialog-plan hidden></p>
+                </section>
+                <dl class="exercise-dialog-facts">
+                    <div data-dialog-muscles hidden><dt>Target muscles</dt><dd></dd></div>
+                    <div data-dialog-equipment hidden><dt>Equipment</dt><dd></dd></div>
+                </dl>
+                <p class="exercise-safety-note">Use a comfortable range of motion and stop if you feel pain.</p>
+            </div>
+        </dialog>
+    </div>
+{% else %}
+    <div class="diet-screen" data-week-switcher
+         data-meal-media-url="{% static 'data/meal_media.json' %}">
+        <header class="plan-screen-heading">
+            <div>
+                <p class="section-kicker">A SIMPLE DAILY RHYTHM</p>
+                <h1>Today's meals</h1>
+                <span class="plan-chip">Your plan · {{ plan.get_goal_display }} · {{ plan.daily_calories }} kcal target</span>
+            </div>
+            <a href="{% url 'workout' %}" class="btn btn-outline">Open workout</a>
+        </header>
+
+        <nav class="week-strip" aria-label="Choose a meal day">
+            {% for day in meal_days %}
+                <a class="week-day {% if day.date_key == selected_day_key %}is-selected{% endif %} {% if day.is_today %}is-today{% endif %}"
+                   href="?day={{ day.date_key }}" data-day-link="{{ day.date_key }}"
+                   {% if day.is_today %}aria-current="date"{% endif %}>
+                    <span>{{ day.short_label }}</span>
+                    <strong>{{ day.date|date:"j" }}</strong>
+                    <small>{% if day.is_today %}Today{% else %}Meals{% endif %}</small>
+                </a>
+            {% endfor %}
+        </nav>
+
+        <div class="diet-day-panels">
+            {% for day in meal_days %}
+                <section class="diet-day-panel {% if day.date_key != selected_day_key %}is-hidden{% endif %}"
+                         data-day-panel="{{ day.date_key }}" aria-label="{{ day.date|date:'l, F j' }} meals">
+                    <form method="post" action="{% url 'diet' %}?day={{ day.date_key }}"
+                          class="meal-day-form" data-meal-day-form>
+                        {% csrf_token %}
+                        <input type="hidden" name="day" value="{{ day.date_key }}">
+                        <div class="meal-slots">
+                            {% for group in day.groups %}
+                                <section class="meal-slot meal-slot-{{ group.type }}"
+                                         data-meal-slot="{{ group.type }}"
+                                         aria-labelledby="meal-slot-{{ day.date_key }}-{{ group.type }}">
+                                    <header class="meal-slot-heading">
+                                        <h2 id="meal-slot-{{ day.date_key }}-{{ group.type }}">{{ group.title }}</h2>
+                                        <span class="meal-option-count">
+                                            {% if group.options|length < 3 %}
+                                                Only {{ group.options|length }} options in this slot
+                                            {% else %}
+                                                {{ group.options|length }} options
+                                            {% endif %}
+                                        </span>
+                                    </header>
+                                    {% if group.options %}
+                                        <div class="meal-cards-grid">
+                                            {% for option in group.options %}
+                                                <article class="meal-card meal-card-{{ group.type }} {% if option.pk|stringformat:'s' == group.selected_id %}is-selected{% endif %}"
+                                                         data-meal-card data-meal-type="{{ group.type }}">
+                                                    <div class="meal-photo" data-meal-photo data-meal-name="{{ option.title }}">
+                                                        <img data-meal-image alt="" loading="lazy" hidden>
+                                                        <span class="meal-photo-placeholder" data-meal-placeholder aria-hidden="true">
+                                                            <svg class="nav-icon"><use href="#icon-utensils"></use></svg>
+                                                        </span>
+                                                    </div>
+                                                    <div class="meal-card-copy">
+                                                        <div class="meal-card-title-row">
+                                                            <h3>{{ option.title }}</h3>
+                                                            <span class="meal-selected-badge" data-meal-selected-badge
+                                                                  aria-label="Selected meal"{% if option.pk|stringformat:'s' != group.selected_id %} hidden{% endif %}>✓</span>
+                                                        </div>
+                                                        <p class="meal-feature-description">{{ option.description }}</p>
+                                                        <div class="meal-card-meta">
+                                                            {% if option.calories %}
+                                                                <span class="meal-kcal-chip">{{ option.calories }} kcal estimated</span>
+                                                            {% else %}
+                                                                <span class="meal-calorie-unknown">Calorie estimate unavailable</span>
+                                                            {% endif %}
+                                                        </div>
+                                                        <label class="meal-choice-control">
+                                                            <input type="radio" name="{{ group.type }}" value="{{ option.pk }}"
+                                                                   data-meal-option
+                                                                   data-calories="{% if option.calories %}{{ option.calories }}{% endif %}"
+                                                                   aria-label="Choose {{ group.title }}: {{ option.title }}"
+                                                                   {% if option.pk|stringformat:'s' == group.selected_id %}checked{% endif %}>
+                                                            <span class="meal-choice-button" data-meal-choice-label>
+                                                                {% if option.pk|stringformat:'s' == group.selected_id %}✓ Selected{% else %}Choose{% endif %}
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                </article>
+                                            {% endfor %}
+                                        </div>
+                                    {% else %}
+                                        <p class="meal-empty-slot">No {{ group.title|lower }} options are available yet.</p>
+                                    {% endif %}
+                                </section>
+                            {% endfor %}
+                        </div>
+
+                        <div class="meal-daily-summary" data-meal-summary
+                             data-target-calories="{{ plan.daily_calories }}">
+                            <div class="meal-summary-main">
+                                <div>
+                                    <span class="panel-eyebrow">DAILY NUTRITION</span>
+                                    <strong><span data-meal-total>{{ day.calories }}</span> <small>kcal estimated / {{ plan.daily_calories }} kcal target</small></strong>
+                                </div>
+                                <div class="meal-summary-actions">
+                                    <span class="meal-count-chip" data-meal-count>{{ day.meals_eaten }} / 4 meals chosen</span>
+                                    <button type="submit" class="btn btn-primary save-meal-choices"
+                                            data-meal-save-button>Save meals</button>
+                                </div>
+                            </div>
+                            <div class="meal-target-track" role="progressbar" aria-label="Known meal calories toward daily target"
+                                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ day.calorie_percent }}"
+                                 data-meal-progress>
+                                <span style="width: {{ day.calorie_percent }}%"></span>
+                            </div>
+                            <div class="meal-summary-foot">
+                                <span data-meal-remaining>
+                                    {% if day.has_unknown_calories %}Known calorie estimates only; some selected options have no estimate.{% else %}Calories are estimates.{% endif %}
+                                </span>
+                                <span data-meal-save-status role="status" aria-live="polite"></span>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+            {% endfor %}
+        </div>
+        <p class="meal-attribution">Meal photos: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a></p>
+        <details class="meal-attribution meal-photo-credits" data-meal-photo-credits hidden>
+            <summary>Community photo credits</summary>
+            <ul data-meal-photo-credit-list></ul>
+        </details>
+    </div>
+{% endif %}
+{% endblock %}

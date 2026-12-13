@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard – FitTrack{% endblock %}
+
+{% block content %}
+<div class="dashboard-screen" data-meal-media-url="{% static 'data/meal_media.json' %}">
+    <header class="dashboard-heading">
+        <div class="dashboard-greeting">
+            <p class="dashboard-eyebrow">{% now "l, j F" %} <span aria-hidden="true">·</span> YOUR DAILY SPACE</p>
+            <h1>Good day, {{ user.username }}</h1>
+            <p>{% if plan %}{{ plan.get_goal_display }} plan · Small, steady steps add up.{% else %}Your next step can be a BMI check and a goal that feels right for you.{% endif %}</p>
+        </div>
+        <div class="dashboard-actions">
+            <a href="{% url 'bmi' %}" class="dashboard-primary-action">{% if latest %}Log weight{% else %}Check my BMI{% endif %}</a>
+            <a href="{% if plan %}{% url 'plan' %}{% else %}{% url 'goal' %}{% endif %}" class="dashboard-secondary-action">
+                {% if plan %}Open My Plan{% else %}Set up my plan{% endif %}
+            </a>
+        </div>
+    </header>
+
+    {% if latest or plan or streak %}
+    <section class="dashboard-stats" aria-label="Your latest stats">
+        {% if latest %}
+            <article class="card dashboard-stat stat-bmi stat-bmi-{{ latest.category|lower }}">
+                <span class="dashboard-stat-icon bmi-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-heart"></use></svg></span>
+                <div>
+                    <span class="dashboard-stat-label">Latest BMI</span>
+                    <strong class="dashboard-stat-value">{{ latest.bmi|floatformat:1 }}</strong>
+                    <span class="badge {{ latest.badge_class }}">{{ latest.category }}</span>
+                    {% if healthy_range %}
+                        <span class="dashboard-bmi-range">
+                            Healthy weight range at {{ latest.height_cm|floatformat:1 }} cm:
+                            {{ healthy_range.0|floatformat:1 }}–{{ healthy_range.1|floatformat:1 }} kg
+                        </span>
+                    {% endif %}
+                </div>
+            </article>
+            <article class="card dashboard-stat stat-weight">
+                <span class="dashboard-stat-icon weight-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-activity"></use></svg></span>
+                <div>
+                    <span class="dashboard-stat-label">Weight</span>
+                    <strong class="dashboard-stat-value">{{ latest.weight_kg }} <small>kg</small></strong>
+                    <span class="dashboard-stat-note">Latest check</span>
+                </div>
+            </article>
+        {% endif %}
+        {% if plan %}
+            <article class="card dashboard-stat stat-calories">
+                <span class="dashboard-stat-icon calorie-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-sparkles"></use></svg></span>
+                <div>
+                    <span class="dashboard-stat-label">Daily target</span>
+                    <strong class="dashboard-stat-value">{{ plan.daily_calories }} <small>kcal</small></strong>
+                    <span class="dashboard-stat-note">Calorie estimate</span>
+                </div>
+            </article>
+        {% endif %}
+        {% if streak %}
+            <article class="card dashboard-stat stat-streak">
+                <span class="dashboard-stat-icon streak-icon" aria-hidden="true"><svg class="nav-icon"><use href="#icon-chart"></use></svg></span>
+                <div>
+                    <span class="dashboard-stat-label">Workout streak</span>
+                    <strong class="dashboard-stat-value">{{ streak }} <small>days</small></strong>
+                    <span class="dashboard-stat-note">Your recent rhythm</span>
+                </div>
+            </article>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="dashboard-panels" aria-label="Today's wellness overview">
+        <article class="card dashboard-panel dashboard-workout">
+            <header class="dashboard-panel-heading">
+                <div>
+                    <p class="panel-eyebrow">TODAY · {{ today_name|upper }}</p>
+                    <h2>Today's movement</h2>
+                </div>
+                <a class="panel-link" href="{% url 'workout' %}">View week <span aria-hidden="true">→</span></a>
+            </header>
+            {% if today_schedule %}
+                {% if today_schedule.is_recovery %}
+                    <div class="dashboard-recovery">
+                        <span class="dashboard-recovery-icon" aria-hidden="true">
+                            <svg class="nav-icon"><use href="#icon-sun-moon"></use></svg>
+                        </span>
+                        <strong>Recovery day</strong>
+                        <p>Rest is part of progress. Choose gentle movement or take time to recharge.</p>
+                        <a href="{% url 'recovery' %}" class="btn btn-outline btn-sm">Open recovery</a>
+                    </div>
+                {% else %}
+                    <div class="dashboard-progress-label">
+                        <span>{{ completed_today }} of {{ today_exercise_count }} complete</span>
+                        <strong>{{ completion_percent }}%</strong>
+                    </div>
+                    <div class="exercise-progress-track" role="progressbar" aria-label="Today's workout progress"
+                         aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ completion_percent }}">
+                        <span style="width: {{ completion_percent }}%"></span>
+                    </div>
+                    <ul class="dashboard-exercise-list inner-scroll">
+                        {% for exercise in today_exercises %}
+                            <li class="dashboard-exercise {% if exercise.checked %}exercise-done{% endif %}">
+                                <form method="post" action="{% url 'exercise_done' %}" class="dashboard-exercise-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="date" value="{{ today|date:'Y-m-d' }}">
+                                    <input type="hidden" name="day" value="{{ today_name }}">
+                                    <input type="hidden" name="next" value="dashboard">
+                                    <input type="hidden" name="exercise" value="{{ exercise.name }}">
+                                    <input type="hidden" name="completed" value="{% if exercise.checked %}0{% else %}1{% endif %}">
+                                    <button type="submit" class="dashboard-exercise-toggle"
+                                        aria-label="{% if exercise.checked %}Mark {{ exercise.display_name }} incomplete{% else %}Mark {{ exercise.display_name }} complete{% endif %}"
+                                        aria-pressed="{{ exercise.checked|yesno:'true,false' }}">
+                                        <span class="exercise-checkbox" aria-hidden="true">{% if exercise.checked %}✓{% endif %}</span>
+                                    <span class="dashboard-exercise-copy">
+                                        <strong>{{ exercise.display_name }}</strong>
+                                        {% if exercise.prescription != 'As scheduled' %}<small>{{ exercise.prescription }}</small>{% endif %}
+                                    </span>
+                                    {% if exercise.checked %}<span class="dashboard-exercise-done">Done</span>{% endif %}
+                                    </button>
+                                </form>
+                            </li>
+                        {% empty %}
+                            <li class="dashboard-empty-note">No exercises are scheduled today.</li>
+                        {% endfor %}
+                    </ul>
+                            {% if today_exercise_count > 5 %}<a class="dashboard-panel-footer-link" href="{% url 'workout' %}">See all {{ today_exercise_count }} exercises</a>{% endif %}
+                {% endif %}
+            {% else %}
+                <div class="dashboard-empty">
+                    <p>{{ plan_message|default:"Your next step is a BMI check and goal selection." }}</p>
+                    <a href="{% if latest %}{% url 'goal' %}{% else %}{% url 'bmi' %}{% endif %}" class="btn btn-primary btn-sm">
+                        {% if latest %}Choose your goal{% else %}Start with BMI{% endif %}
+                    </a>
+                </div>
+            {% endif %}
+        </article>
+
+        {% if plan %}
+            <article class="card dashboard-panel dashboard-meals">
+                <header class="dashboard-panel-heading">
+                    <div>
+                        <p class="panel-eyebrow">NOURISH YOUR DAY</p>
+                        <h2>Today's meals</h2>
+                    </div>
+                    <a class="panel-link" href="{% url 'diet' %}">Open diet <span aria-hidden="true">→</span></a>
+                </header>
+                <ul class="dashboard-meal-list inner-scroll">
+                    {% for meal in meal_preview %}
+                        {% if meal.option %}
+                            <li class="dashboard-meal meal-tone-{{ meal.type }}">
+                                <span class="meal-thumb meal-thumb-{{ meal.type }}" data-dashboard-meal-photo
+                                      data-meal-name="{{ meal.option.title }}" aria-hidden="true">
+                                    <img data-meal-image alt="" loading="lazy" hidden>
+                                    <span data-meal-placeholder>
+                                        <svg class="nav-icon"><use href="#icon-utensils"></use></svg>
+                                    </span>
+                                </span>
+                                <span class="dashboard-meal-copy">
+                                    <span class="dashboard-meal-type">{{ meal.label }}{% if meal.selected %} · Saved{% else %} · Suggested{% endif %}</span>
+                                    <strong>{{ meal.option.title }}</strong>
+                                </span>
+                                {% if meal.option.calories %}<span class="dashboard-meal-kcal">{{ meal.option.calories }} kcal estimated</span>{% endif %}
+                            </li>
+                        {% endif %}
+                    {% empty %}
+                        <li class="dashboard-empty-note">Meal options are not available yet.</li>
+                    {% endfor %}
+                </ul>
+                <span class="plan-chip">Your plan · {{ profile.get_fitness_goal_display }} · {{ plan.daily_calories }} kcal</span>
+                <details class="meal-attribution meal-photo-credits" data-meal-photo-credits hidden>
+                    <summary>Community photo credits</summary>
+                    <ul data-meal-photo-credit-list></ul>
+                </details>
+            </article>
+        {% endif %}
+
+        {% if plan or latest %}
+            <article class="card dashboard-panel dashboard-week">
+                <header class="dashboard-panel-heading">
+                    <div>
+                        <p class="panel-eyebrow">YOUR LAST 7 DAYS</p>
+                        <h2>Weekly progress</h2>
+                    </div>
+                    <a class="panel-link" href="{% url 'progress' %}">View progress <span aria-hidden="true">→</span></a>
+                </header>
+                {% if latest %}
+                    <div class="weekly-weight">
+                        <div class="weekly-weight-heading">
+                            <span>Weight trend</span>
+                            <strong>{{ latest.weight_kg }} kg latest</strong>
+                        </div>
+                        <div class="weight-bars" role="img" aria-label="Weight checks this week shown by day">
+                            {% for day in weekly_activity %}
+                                <div class="weight-bar-day" title="{{ day.label }}{% if day.weight %}: {{ day.weight }} kg{% else %}: no check{% endif %}">
+                                    <span class="weight-bar {% if day.weight %}has-weight{% endif %}" style="height: {{ day.weight_height }}%"></span>
+                                    <small>{{ day.label }}</small>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if plan %}
+                    <div class="activity-week">
+                        <div class="weekly-weight-heading"><span>Workout activity</span><strong>7-day rhythm</strong></div>
+                        <div class="activity-dot-row">
+                            {% for day in weekly_activity %}
+                                <span class="activity-day {% if day.has_workout %}is-active{% endif %} {% if day.is_today %}is-today{% endif %}"
+                                      title="{{ day.label }}{% if day.has_workout %}: workout activity{% else %}: no workout logged{% endif %}">
+                                    <i aria-hidden="true"></i><small>{{ day.label|slice:":1" }}</small>
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                <a href="{% url 'progress' %}" class="dashboard-bottom-link">Review your saved progress</a>
+            </article>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

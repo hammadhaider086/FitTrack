@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block title %}FitTrack – Your healthier life, one step at a time{% endblock %}
+
+{% block fullwidth %}
+
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <p class="hero-kicker"><span></span> WELLNESS THAT FITS REAL LIFE</p>
+            <h1>Small steps.<br><span>Stronger you.</span></h1>
+            <p class="lead">
+                Make your next healthy choice feel simple. Get a plan shaped around
+                your goals, your progress and the food you already love.
+            </p>
+            <div class="button-row">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">Open my dashboard <span aria-hidden="true">→</span></a>
+                    <a href="{% url 'diet' %}" class="btn btn-outline btn-lg">See my diet plan</a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Start your free journey <span aria-hidden="true">→</span></a>
+                {% endif %}
+            </div>
+            <ul class="hero-benefits">
+                <li><span aria-hidden="true">✓</span> Plans built around your goal</li>
+                <li><span aria-hidden="true">✓</span> Familiar meals, practical movement</li>
+                <li><span aria-hidden="true">✓</span> Progress you can actually track</li>
+            </ul>
+        </div>
+
+        <div class="hero-visual">
+            <img class="hero-photo"
+                 src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                 alt="Athlete training with dumbbells"
+                 fetchpriority="high">
+            <div class="hero-photo-shade" aria-hidden="true"></div>
+            <p class="photo-note"><span aria-hidden="true">✦</span> Progress, at your pace</p>
+
+            <section class="bmi-demo" aria-labelledby="demo-title">
+                <div class="demo-heading">
+                    <div>
+                        <p class="demo-kicker">A GOOD PLACE TO START</p>
+                        <h2 id="demo-title">Your BMI snapshot</h2>
+                    </div>
+                    <span class="demo-icon" aria-hidden="true">↗</span>
+                </div>
+
+                <div class="demo-inputs">
+                    <div class="demo-field">
+                        <div class="demo-field-heading">
+                            <label for="demo-height">Height</label>
+                            <select id="demo-height-unit" aria-label="Height unit">
+                                <option value="cm">cm</option>
+                                <option value="imperial">ft &amp; in</option>
+                            </select>
+                        </div>
+                        <div class="demo-input-wrap" id="demo-height-cm-control">
+                            <input type="number" id="demo-height" value="167" min="50" max="250" step="0.1" inputmode="decimal">
+                            <span>cm</span>
+                        </div>
+                        <div class="demo-input-pair" id="demo-height-imperial-control" hidden>
+                            <label class="sr-only" for="demo-height-feet">Feet</label>
+                            <div class="demo-input-wrap">
+                                <input type="number" id="demo-height-feet" value="5" min="1" max="8" step="1" inputmode="numeric">
+                                <span>ft</span>
+                            </div>
+                            <label class="sr-only" for="demo-height-inches">Inches</label>
+                            <div class="demo-input-wrap">
+                                <input type="number" id="demo-height-inches" value="6" min="0" max="11.9" step="0.1" inputmode="decimal">
+                                <span>in</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-field">
+                        <div class="demo-field-heading">
+                            <label for="demo-weight">Weight</label>
+                            <select id="demo-weight-unit" aria-label="Weight unit">
+                                <option value="kg">kg</option>
+                                <option value="lb">lb</option>
+                            </select>
+                        </div>
+                        <div class="demo-input-wrap">
+                            <input type="number" id="demo-weight" value="53" min="20" max="300" step="0.1" inputmode="decimal">
+                            <span id="demo-weight-label">kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-result" aria-live="polite">
+                    <span id="demo-bmi" class="demo-number">19.0</span>
+                    <span id="demo-category" class="badge badge-normal">Normal</span>
+                </div>
+
+                <div class="bmi-scale" role="img" aria-label="BMI category scale from underweight to obese">
+                    <span class="seg seg-under"></span>
+                    <span class="seg seg-normal"></span>
+                    <span class="seg seg-over"></span>
+                    <span class="seg seg-obese"></span>
+                    <span id="demo-marker" class="bmi-marker"></span>
+                </div>
+                <div class="scale-labels" aria-hidden="true">
+                    <span>18.5</span><span>25</span><span>30</span>
+                </div>
+                <p id="demo-status" class="demo-note">A simple first step toward a plan made for you.</p>
+            </section>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <span id="about"></span>
+    <div class="container">
+        <p class="section-kicker">YOUR JOURNEY, MADE SIMPLE</p>
+        <h2 class="section-title">A clear plan. A little progress every day.</h2>
+        <p class="section-intro">No extremes or one-size-fits-all routines. Just a few practical steps to help you keep moving.</p>
+        <ol class="steps">
+            <li>
+                <h3>Check your BMI</h3>
+                <p>Start with your height and weight for a helpful baseline.</p>
+            </li>
+            <li>
+                <h3>Pick your goal</h3>
+                <p>Choose weight loss, muscle gain or maintenance.</p>
+            </li>
+            <li>
+                <h3>Get your plan</h3>
+                <p>Find meals and workouts matched to your starting point.</p>
+            </li>
+            <li>
+                <h3>See your progress</h3>
+                <p>Log your weekly check-ins and celebrate each step forward.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="section section-mint" id="features">
+    <div class="container sample-inner">
+        <div>
+            <p class="section-kicker">GOOD FOOD. REAL ROUTINES.</p>
+            <h2 class="section-title">A plan that tastes like home</h2>
+            <p class="muted">
+                FitTrack keeps healthy living grounded in the meals and movement
+                that feel familiar. Here's a sample day from a maintenance plan.
+            </p>
+        </div>
+
+        <div class="sample-card">
+            <div class="sample-meals">
+                <h3>Today's meals</h3>
+                <dl>
+                    <dt>Breakfast</dt><dd>2 boiled eggs, whole-wheat chapati, chai with low sugar</dd>
+                    <dt>Lunch</dt><dd>Masoor daal, chapati, 120 g grilled chicken, salad</dd>
+                    <dt>Dinner</dt><dd>Chicken karahi in moderate oil, 1.5 rotis, mint raita</dd>
+                    <dt>Snack</dt><dd>Namkeen lassi and a bowl of fruit chaat</dd>
+                </dl>
+            </div>
+            <div class="sample-workout">
+                <h3>Monday's workout</h3>
+                <ul>
+                    <li><span>Brisk walk or jog</span><strong>30 min</strong></li>
+                    <li><span>Push-ups</span><strong>3 × 12</strong></li>
+                    <li><span>Squats</span><strong>3 × 15</strong></li>
+                    <li><span>Plank</span><strong>3 × 40 s</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if not user.is_authenticated %}
+<section class="cta">
+    <div class="container cta-inner">
+        <div>
+            <p class="cta-kicker">YOUR NEXT STEP STARTS HERE</p>
+            <h2>Make today count.</h2>
+        </div>
+        <a href="{% url 'register' %}" class="btn btn-light btn-lg">Create your free account <span aria-hidden="true">→</span></a>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
